@@ -1,6 +1,6 @@
 // The public evidence sample is independently reconstructed from releases,
 // not a copy of the original private daily briefs or a historic market-price feed.
-const evidence = [
+const officialEvidence = [
 ["2026-03-11","Date only; exact release time not established","Energy security","energy",["ME","WORLD"],"IEA emergency stock release decision","Members agreed to make 400 million barrels available from emergency reserves.","Decision is not evidence that all barrels were physically delivered that day.","https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict"],
 ["2026-03-19","03:00 KST (Mar 18, 14:00 EDT)","Monetary policy","policy",["US"],"Federal Reserve holds rates","The FOMC maintained the 3.50–3.75% target range.","The announcement establishes the decision, not why individual assets moved.","https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm"],
 ["2026-04-03","21:30 KST","US labor and inflation","macro",["US"],"March US employment release","The initial payroll estimate showed a 178,000 increase; unemployment was 4.3%.","The release followed the Korean morning reporting cutoff. It cannot be inserted into that morning's information set.","https://www.bls.gov/news.release/archives/empsit_04032026.htm"],

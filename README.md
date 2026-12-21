@@ -6,7 +6,7 @@
 
 **Explore what happened, what was knowable at the time, and how economic narratives evolved across markets, countries and time.**
 
-[![Launch the Atlas](https://img.shields.io/badge/EXPLORE-Interactive%20Public%20Beta-0B766E?style=for-the-badge)](https://global-narrative-atlas-showcase.grittyshell4096.chatgpt.site/)
+[![Launch the Atlas](https://img.shields.io/badge/EXPLORE-Interactive%20Public%20Beta-0B766E?style=for-the-badge)](https://sellina95.github.io/Global-Narrative-Atlas/dist/)
 [![Research Lead](https://img.shields.io/badge/FOUNDER-Seyeon%20Kim-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/seyeon8143)
 
 ![Status](https://img.shields.io/badge/Status-Public%20Beta-087F73)
@@ -16,7 +16,7 @@
 **Founded and led by [Seyeon Kim](https://www.linkedin.com/in/seyeon8143)**  
 Independent macroeconomic research · Global markets · Data visualization
 
-[**Open the interactive public beta**](https://global-narrative-atlas-showcase.grittyshell4096.chatgpt.site/) · [Research methodology](#research-methodology) · [Development roadmap](#development-roadmap)
+[**Open the interactive public beta**](https://sellina95.github.io/Global-Narrative-Atlas/dist/) · [Research methodology](#research-methodology) · [Development roadmap](#development-roadmap)
 
 </div>
 
@@ -26,7 +26,7 @@ Independent macroeconomic research · Global markets · Data visualization
 
 <img src="docs/atlas-research-preview.webp" alt="Global Narrative Atlas research workspace with an interactive Earth, monthly research coverage and eight featured economic narratives" width="100%">
 
-*Private research workspace preview — December 2026. The linked public beta uses a curated, smaller set of official-source records.*
+*Research workspace preview — December 2026. The public beta provides English historical research summaries with source and evidence limitations.*
 
 </div>
 
@@ -40,11 +40,11 @@ The objective is not to predict market prices. It is to examine how global econo
 
 ## Research at a glance
 
-| **378** | **341 / 365** | **8** | **10** |
+| **378** | **355 / 365** | **8** | **2,447** |
 | :---: | :---: | :---: | :---: |
-| Original report groups | Publication dates in 2026 | Research narratives | Curated public source records |
+| Original report groups | Research dates in 2026 | Research narratives | Public English brief topics |
 
-As of **21 December 2026 (KST)**. The archive includes 376 exported report groups from 11 January–19 December, one separately recovered 20 December report and one 21 December intake. These are archive-coverage figures, not counts of unique events or confirmed market impacts. Four missing dates and 1–10 January are under separate retrospective research; they are not counted as original publications.
+As of **21 December 2026 (KST)**. The archive includes 376 exported report groups from 11 January–19 December, one separately recovered 20 December report and one 21 December intake. These are archive-coverage figures, not counts of unique events or confirmed market impacts. The 355 covered dates consist of 341 original publication dates and 14 separately reconstructed dates. The public reader contains 2,427 topics from original reports and 20 retrospective topics. Reconstructed dates are not counted as original publications.
 
 ## Explore the platform
 
@@ -59,7 +59,7 @@ As of **21 December 2026 (KST)**. The archive includes 376 exported report group
 | **Market Memory** | How do contemporaneous assessments compare with subsequent evidence? | Private research pilot; in development |
 | **Publications & Research Protocol** | What research coverage exists, and how is evidence assessed? | Public beta |
 
-The public beta currently provides ten curated official-source reconstructions. The reader displays what happened, why it matters, the source release and evidence limitations. The private workspace contains a substantially larger archive, which is not distributed by this repository.
+The public beta provides 2,447 selected English research topics across 355 dates. The reader distinguishes retrospective reconstructions from original brief summaries and displays source links where recoverable, context and evidence limitations. These historical summaries are not individually verified facts. The full private research archive is not distributed by this repository.
 
 ## Featured research narratives
 
@@ -89,7 +89,7 @@ Official releases and public disclosures are used for direct evidence and cross-
 - International Energy Agency
 - SEC company disclosures
 
-Source coverage is intended to expand to additional central banks, statistical agencies, company filings and appropriately licensed historical market data. These are research references, not affiliations, partnerships or direct licensed data feeds. The public beta uses official-source reconstructions and links rather than republishing commercial news articles; some source links or historical article versions in the private corpus remain unavailable.
+Source coverage is intended to expand to additional central banks, statistical agencies, company filings and appropriately licensed historical market data. These are research references, not affiliations, partnerships or direct licensed data feeds. The public beta uses research summaries, selected reconstructions and source links rather than republishing commercial news articles; some source links or historical article versions in the private corpus remain unavailable.
 
 ## Daily research & update cycle
 
@@ -110,8 +110,9 @@ flowchart TD
     A --> C[Read-only intake checks]
     B --> C
     C --> D[English reader and narrative tags - in development]
-    D --> E[Private deployment gate - in development]
-    F[Curated official releases] --> G[Public Atlas]
+    D --> E[Validation and public-safe release gate - in development]
+    E --> G[GitHub Pages Atlas]
+    F[Selected historical summaries and reconstructions] --> G
     H[Aggregate archive and narrative metrics] --> G
 ```
 
@@ -138,7 +139,7 @@ The March–November audit inventory contains 1,974 records (1,949 claim audits 
 - [x] Eight research narratives and preliminary annual evolution chart
 - [x] English private reader interface and public beta
 - [x] Scheduled read-only Notion intake via GitHub Actions
-- [ ] Complete independent audit of the 14 retrospective date slots
+- [x] Integrate 14 retrospective date slots, separately labeled; independent review limitations retained
 - [ ] Automated English reader generation, thematic classification and publication
 - [ ] **Narrative River** — deeper event linkage and narrative evolution research
 - [ ] **Economic Domino** — source-backed transmission hypotheses, counterevidence and competing explanations
@@ -147,7 +148,7 @@ The March–November audit inventory contains 1,974 records (1,949 claim audits 
 
 ## Technical architecture & local use
 
-The public portfolio application is a static HTML/CSS/JavaScript interface with NASA-derived Earth imagery. The research intake uses Python and GitHub Actions. No API keys or backend are required to run the static public sample locally.
+The public portfolio application is a static HTML/CSS/JavaScript interface with NASA-derived Earth imagery. The research intake uses Python and GitHub Actions. No API keys or backend are required to run the static public beta locally.
 
 ```bash
 git clone https://github.com/Sellina95/Global-Narrative-Atlas.git
@@ -157,11 +158,11 @@ python -m http.server 8000 --directory dist
 
 Open [http://localhost:8000](http://localhost:8000).
 
-The hosted public beta is the current showcase; repository deployment may lag the hosted version while updates are synchronized.
+GitHub Pages is the official public deployment and the canonical link for sharing. The daily 09:30 KST public publishing pipeline remains in development; scheduled intake alone does not guarantee publication.
 
 ## Public data policy & attribution
 
-No private daily brief text, internal research IDs, Notion links, source tokens, credentials or proprietary market histories are distributed. The showcase is not an investment recommendation, trading system or real-time market feed.
+No full private daily brief text, internal research IDs, Notion links, source tokens, credentials or proprietary market histories are distributed. The showcase is not an investment recommendation, trading system or real-time market feed.
 
 Earth imagery: NASA Scientific Visualization Studio, *Draining the Oceans* (2008), Blue Marble: Next Generation (July 2004), Reto Stöckli / NASA GSFC. [Source](https://science.nasa.gov/svs/draining-the-oceans/) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Imagery resized for visualization; no NASA endorsement. Globe pins are editorial region tags, not exact event locations or actual flows.
 
@@ -172,6 +173,6 @@ Earth imagery: NASA Scientific Visualization Studio, *Draining the Oceans* (2008
 **Global Narrative Atlas**  
 Research the past. Understand the narrative. Preserve the evidence.
 
-[**Explore the Atlas**](https://global-narrative-atlas-showcase.grittyshell4096.chatgpt.site/) · [**Seyeon Kim — LinkedIn**](https://www.linkedin.com/in/seyeon8143)
+[**Explore the Atlas**](https://sellina95.github.io/Global-Narrative-Atlas/dist/) · [**Seyeon Kim — LinkedIn**](https://www.linkedin.com/in/seyeon8143)
 
 </div>
