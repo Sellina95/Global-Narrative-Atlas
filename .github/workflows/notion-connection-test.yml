@@ -1,0 +1,118 @@
+name: Atlas Notion Connection Test
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  connection-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify Notion read access
+        env:
+          NOTION_API_TOKEN: ${{ secrets.NOTION_API_TOKEN }}
+          NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+          import urllib.error
+
+          token = os.environ.get("NOTION_API_TOKEN")
+          parent = os.environ.get("NOTION_PARENT_PAGE_ID")
+
+          if not token or not parent:
+              raise SystemExit("FAIL: Required secret missing")
+
+          def get_blocks(page_id):
+              blocks = []
+              cursor = None
+
+              while True:
+                  params = {"page_size": 100}
+                  if cursor:
+                      params["start_cursor"] = cursor
+
+                  url = (
+                      f"https://api.notion.com/v1/blocks/"
+                      f"{page_id}/children?"
+                      + urllib.parse.urlencode(params)
+                  )
+
+                  request = urllib.request.Request(
+                      url,
+                      headers={
+                          "Authorization": f"Bearer {token}",
+                          "Notion-Version": "2026-03-11"
+                      }
+                  )
+
+                  try:
+                      with urllib.request.urlopen(
+                          request, timeout=30
+                      ) as response:
+                          data = json.load(response)
+                  except urllib.error.HTTPError as e:
+                      raise SystemExit(f"FAIL: HTTP {e.code}")
+                  except Exception:
+                      raise SystemExit("FAIL: Connection error")
+
+                  blocks.extend(data.get("results", []))
+
+                  if not data.get("has_more"):
+                      return blocks
+
+                  cursor = data.get("next_cursor")
+                  if not cursor:
+                      raise SystemExit("FAIL: Pagination error")
+
+          parent_blocks = get_blocks(parent)
+          print("T01 PASS: Notion connection")
+          print("T02 PASS: Parent page accessible")
+
+          matches = [
+              block for block in parent_blocks
+              if block.get("type") == "child_page"
+              and "2026-12-21" in block.get(
+                  "child_page", {}
+              ).get("title", "")
+          ]
+
+          if len(matches) != 1:
+              raise SystemExit(
+                  f"T03 FAIL: Expected one report, found {len(matches)}"
+              )
+
+          blocks = get_blocks(matches[0]["id"])
+          if not blocks:
+              raise SystemExit("T03 FAIL: Empty report")
+
+          print("T03 PASS: Daily report retrieved")
+
+          headings = []
+
+          for block in blocks:
+              kind = block.get("type", "")
+              if kind.startswith("heading_"):
+                  text = "".join(
+                      item.get("plain_text", "")
+                      for item in block.get(kind, {}).get(
+                          "rich_text", []
+                      )
+                  )
+                  headings.append(text.lower())
+
+          if any("claude independent audit" in h for h in headings):
+              print("T04 PASS: Claude audit section found")
+          else:
+              raise SystemExit("T04 FAIL: Claude audit section not found")
+
+          print("T05 PASS: Unique target report")
+          print("SUCCESS: Read-only smoke test completed")
+          print("No report contents or credentials exported")
+          PY
