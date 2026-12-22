@@ -148,3 +148,11 @@ button,select{background:#0e131a;border-color:#2b3944;border-radius:4px}.filters
  .river-disclosure>summary{padding:12px}
  #riverArchive>.section{margin:7px}
 }
+
+/* Clear disclosure icons on the left; consistent for every optional section. */
+.river-disclosure>summary,.river-attention>summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer}
+.river-disclosure>summary::-webkit-details-marker,.river-attention>summary::-webkit-details-marker{display:none}
+.river-disclosure>summary::before,.river-attention>summary::before{content:"▶";display:inline-block;flex:0 0 12px;color:#72b9c3;font-size:11px;line-height:1;text-align:center}
+.river-disclosure[open]>summary::before,.river-attention[open]>summary::before{content:"▼"}
+.river-disclosure>summary::after{content:none}
+.river-disclosure>summary:focus-visible,.river-attention>summary:focus-visible{outline:2px solid #65daca;outline-offset:-3px}

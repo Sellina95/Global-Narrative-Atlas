@@ -51,6 +51,12 @@ const narrativeResearch={
    {start:"2026-08-11",end:"2026-08-21",title:"Who bears the risk?",summary:"Briefs increasingly discussed guarantees, off-balance-sheet structures and debt maturities rather than funding volume alone.",limit:"Source access is incomplete; the August reporting-format change may contribute to this shift. A candidate in the archive, not a confirmed market turning point."},
    {start:"2026-10-12",end:"2026-10-16",title:"Funding conditions under scrutiny",summary:"Briefs described weaker issuance and credit-price pressure alongside concerns about concentrated funding exposure.",limit:"The issuance and bond-price claims were not independently verified here. Lower issuance need not mean lower investment. A candidate in the archive."}
   ],
+  stages:[
+ {id:"early",period:"JAN – FEB",title:"Early questions about returns",summary:"The briefs already raised questions about investment returns and external financing.",ids:["ai-1","ai-2","ai-3"]},
+ {id:"june",period:"JUN",title:"Financing under scrutiny",summary:"International debt issuance received attention; other drivers of yields remained important.",ids:["ai-4","ai-5"]},
+ {id:"august",period:"11–21 AUG",title:"Who bears the risk?",summary:"Briefs increasingly discussed guarantees, off-balance-sheet structures and debt maturities rather than funding volume alone.",limit:"Source access is incomplete; the August reporting-format change may contribute to this shift. A candidate in the archive, not a confirmed market turning point.",ids:["ai-7","ai-8","ai-9","ai-10","ai-11"]},
+ {id:"october",period:"12–16 OCT",title:"Funding conditions under scrutiny",summary:"Briefs described weaker issuance and credit-price pressure alongside concerns about concentrated funding exposure.",limit:"The issuance and bond-price claims were not independently verified here. Lower issuance need not mean lower investment. A candidate in the archive.",ids:["ai-13","ai-14","ai-15","ai-16"]}
+ ],
   observations:[
    ["2026-01-22","returns","support","Return questions already present","The brief discussed whether AI spending could generate adequate returns.","Archive only","No citation recovered; establishes an editorial question, not a market finding.","",""],
    ["2026-01-28","funding","support","Financing risks already discussed","The brief raised funding, electricity and interest-rate constraints.","Archive only","Original source URL not recovered; no claim about actual funding volumes.","",""],

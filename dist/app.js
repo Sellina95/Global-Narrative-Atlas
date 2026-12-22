@@ -60,13 +60,8 @@ function time(){
 const riverState={observation:null,attention:false,mapOpen:false,archiveOpen:false,geoOpen:false,stages:new Set(),theme:"N01",month:0,series:new Set(["N01","N02","N06","N08"]),kind:"all",region:"all",page:0,pick:null};
 function narrativeDevelopment(q,t){
  const n=narrativeResearch[t.id];
- if(!n)return '<section class="panel section river-development"><div class="panel-head"><div><h2>'+safe(t.title)+'</h2><p>Structured evidence review is not yet available. Browse candidate-tagged historical briefs below.</p></div></div></section>';
- const stages=[
- {id:"early",period:"JAN – FEB",title:"Early questions about returns",summary:"The briefs already raised questions about investment returns and external financing.",ids:["ai-1","ai-2","ai-3"]},
- {id:"june",period:"JUN",title:"Financing under scrutiny",summary:"International debt issuance received attention; other drivers of yields remained important.",ids:["ai-4","ai-5"]},
- {id:"august",period:"11–21 AUG",title:n.shifts[0].title,summary:n.shifts[0].summary,limit:n.shifts[0].limit,ids:["ai-7","ai-8","ai-9","ai-10","ai-11"]},
- {id:"october",period:"12–16 OCT",title:n.shifts[1].title,summary:n.shifts[1].summary,limit:n.shifts[1].limit,ids:["ai-13","ai-14","ai-15","ai-16"]}
- ];
+ if(!n?.stages?.length)return '<section class="panel section river-development"><div class="panel-head"><div><h2>'+safe(t.title)+'</h2><p>Structured evidence review is not yet available. Browse candidate-tagged historical briefs below.</p></div></div></section>';
+ const stages=n.stages||[];
  const relation={support:"Supports proposition",challenge:"Challenges proposition",mixed:"Mixed / context"};
  const row=o=>'<article class="river-stage-evidence"><div class="stage-evidence-meta"><small>'+safe(o.date)+' · Brief date</small><small class="stage-relation '+o.relation+'">'+safe(relation[o.relation])+'</small></div><h4>'+safe(o.title)+'</h4><p>'+safe(n.frames.find(f=>f[0]===o.frame)[1])+' · '+safe(o.status)+'</p><p>'+safe(o.note)+'</p><p class="stage-limit">'+safe(o.limit)+'</p><div class="stage-links">'+(o.url?links(o.url,"Read source ↗")+'<small>Source: '+safe(o.sourceDate)+'</small>':'<small>Source URL unavailable</small>')+'<button data-stage-date="'+safe(o.date)+'">Explore brief date ↗</button></div></article>';
  return '<section class="panel section river-development" style="--tc:'+t.color+'"><div class="panel-head"><div><h2>'+safe(t.title)+'</h2><p>Narrative development · 2026</p></div></div><div class="river-insight"><strong>'+safe(n.conclusion)+'</strong><p>'+safe(n.scope)+'</p></div><div class="development-track">'+stages.map(a=>'<details class="development-stage" id="stage-'+a.id+'" '+(q.stages.has(a.id)?'open':'')+'><summary><div class="development-date">'+safe(a.period)+'</div><div class="development-text">'+(a.limit?'<span class="candidate-label">Turning point candidate</span>':'')+'<h3>'+safe(a.title)+'</h3><p>'+safe(a.summary)+'</p></div><span class="development-chevron" aria-hidden="true"></span></summary><div class="stage-body">'+(a.limit?'<p class="stage-limit">'+safe(a.limit)+' Related observations below may fall outside the candidate period.</p>':'')+a.ids.map(id=>n.observations.find(o=>o.id===id)).filter(Boolean).map(row).join("")+'</div></details>').join("")+'</div><p class="development-note">Overlapping developments, not a fixed causal sequence. Selected archive evidence, not market-wide consensus.</p></section>';
@@ -105,11 +100,11 @@ function river(){
  document.querySelectorAll("[data-series]").forEach(b=>b.onclick=()=>{const k=b.dataset.series;q.series.has(k)?q.series.delete(k):q.series.add(k);river()});
  document.querySelectorAll("[data-chart-month]").forEach(b=>b.onclick=()=>selectMonth(+b.dataset.chartMonth));
  document.querySelectorAll("[data-river-month]").forEach(b=>b.onclick=()=>selectMonth(+b.dataset.riverMonth));
- document.querySelectorAll("[data-river-theme]").forEach(b=>b.onclick=()=>{q.theme=b.dataset.riverTheme;q.observation=null;q.series.add(q.theme);q.region="all";q.month=0;q.kind="all";q.mapOpen=false;q.geoOpen=false;q.archiveOpen=!narrativeResearch[q.theme];q.stages.clear();refresh()});
+ document.querySelectorAll("[data-river-theme]").forEach(b=>b.onclick=()=>{q.theme=b.dataset.riverTheme;q.observation=null;q.series.add(q.theme);q.region="all";q.month=0;q.kind="all";q.mapOpen=false;q.geoOpen=false;q.archiveOpen=false;q.attention=false;q.stages.clear();refresh()});
  document.querySelectorAll("[data-river-region]").forEach(b=>b.onclick=()=>{q.region=b.dataset.riverRegion;refresh()});
- $("#riverAttention").ontoggle=e=>{q.attention=e.target.open};
+ $("#riverAttention").ontoggle=e=>{if($("#riverAttention")===e.target)q.attention=e.target.open};
  for(const [id,key] of [["riverMap","mapOpen"],["riverArchive","archiveOpen"],["riverGeography","geoOpen"]])if($("#"+id))$("#"+id).ontoggle=e=>{if($("#"+id)===e.target)q[key]=e.target.open};
- for(const id of ["early","june","august","october"]){const el=$("#stage-"+id);if(el)el.ontoggle=e=>{if($("#stage-"+id)===e.target)(e.target.open?q.stages.add(id):q.stages.delete(id))}}
+ for(const {id} of (narrativeResearch[q.theme]?.stages||[])){const el=$("#stage-"+id);if(el)el.ontoggle=e=>{if($("#stage-"+id)===e.target)(e.target.open?q.stages.add(id):q.stages.delete(id))}}
  document.querySelectorAll("[data-stage-date]").forEach(b=>b.onclick=()=>{const date=b.dataset.stageDate;Object.assign(state,{month:+date.slice(5,7),day:+date.slice(8,10),region:"all",layer:"all",narrative:"all",page:0,pick:null});jump("time");$("#dailyReader").scrollIntoView({block:"start"})});
 
  const selectObservation=id=>{q.observation=id;q.mapOpen=true;river();$("#evidenceCard").scrollIntoView({block:"nearest",behavior:"smooth"})};
