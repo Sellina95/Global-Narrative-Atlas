@@ -69,3 +69,32 @@ button,select{background:#0e131a;border-color:#2b3944;border-radius:4px}.filters
 .river-reader-action{border-top:1px solid #283844;padding-top:14px;margin-top:12px}.river-reader-action button{color:#65daca;width:100%}
 @media(max-width:1200px){.river-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.river-reader-head{flex-wrap:wrap}.river-month-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.river-bar-track{height:48px}.river-metric{padding:10px 8px}.river-metric strong{font-size:24px}.river-metric span,.river-metric small{font-size:11px}.river-focus .panel-head h2{font-size:20px}.river-themes .theme-card small{display:none}}
+
+/* Evidence-first Narrative River, deliberately distinct from the attention series. */
+.river-evidence{--support:#68d3c7;--challenge:#ed9e74;--mixed:#a5b7ca}
+.river-evidence .panel-head>small{color:#8fb2c0}
+.river-insight{padding:17px 18px;background:#101e25;border-bottom:1px solid #263640;line-height:1.55}
+.river-insight strong{font-size:18px;color:#edf4f6}.river-insight p{margin:7px 0 0;color:#a2b6c2;font-size:13px}
+.river-shifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 15px}
+.river-shifts article{border:1px solid #3d4544;border-left:3px solid #d4b574;background:#111920;border-radius:5px;padding:13px;min-width:0}
+.river-shifts small{font-size:11px;color:#d4b574;letter-spacing:.035em}.river-shifts h3{font-size:16px;margin:7px 0}.river-shifts p{font-size:13px;line-height:1.6;margin:7px 0;color:#c0ced8}.river-shifts summary{cursor:pointer;color:#9bb0bc;font-size:12px}
+.evidence-legend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 15px;font-size:12px;color:#a8b9c6}
+.river-evidence .support{color:var(--support)}.river-evidence .challenge{color:var(--challenge)}.river-evidence .mixed{color:var(--mixed)}
+.evidence-map-scroll{overflow-x:auto;padding:0 12px}
+.evidence-map-table{width:100%;min-width:850px;border-collapse:collapse;table-layout:fixed}
+.evidence-map-table th:first-child{width:200px;text-align:left;padding:10px;color:#c8d8e0;font-size:13px;position:sticky;left:0;background:#111922;z-index:1}
+.evidence-map-table th:not(:first-child){font-size:12px;color:#a7bdc9;height:40px}
+.evidence-map-table td{text-align:center;height:65px;padding:2px;border:1px solid #26333f;background:#0c121a}
+.evidence-map-table .period-active{background:#142831}
+.no-observation{color:#475965;font-size:13px}
+.evidence-marker{display:inline-grid;place-items:center;padding:0;width:27px;height:27px;border:1px solid transparent;background:transparent;border-radius:4px;font-size:18px;font-weight:bold;vertical-align:middle;margin:1px}
+.evidence-marker.limited{border:1px dashed currentColor;font-weight:400;font-size:15px}
+.evidence-marker.active,.evidence-marker:focus-visible{outline:2px solid #d0e0e8;outline-offset:1px;background:#223642}
+.evidence-card{margin:14px 15px;padding:17px;background:#101a21;border:1px solid #344652;border-radius:6px;overflow-wrap:anywhere}
+.evidence-card-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9eb3c2;font-size:12px}
+.evidence-card h3{font-size:20px;margin:9px 0}.evidence-card p{margin:8px 0;color:#d2dfe6;line-height:1.6}.evidence-card small{color:#a8bac7}
+.evidence-card-limit{border-left:2px solid #b59b6a;padding:6px 10px;margin:14px 0;background:#171d21;font-size:13px}.evidence-card-limit p{margin:5px 0;color:#b9c5cb}
+.evidence-source-link{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.evidence-source-link a{color:#65daca}.evidence-card button#evidenceOpenDate{display:block;margin-top:14px}
+.evidence-mobile-picker{display:none}
+.river-attention{border:1px solid #293440;border-radius:6px;padding:0;background:#0e151d}.river-attention>summary{padding:16px;cursor:pointer;color:#b9d1db;font-size:15px;font-weight:600}.river-attention>.section{margin:0;border-left:0;border-right:0;border-bottom:0}
+@media(max-width:700px){.river-shifts{grid-template-columns:1fr}.river-insight strong{font-size:16px}.evidence-map-scroll{display:none}.evidence-mobile-picker{display:grid;gap:7px;padding:12px 15px}.evidence-mobile-picker label{font-size:13px;color:#a9c0ce}.evidence-mobile-picker select{width:100%;max-width:100%;min-width:0;padding:8px}.evidence-card{margin:10px 12px;padding:13px}.evidence-card h3{font-size:18px}}
