@@ -9,7 +9,7 @@ const regions={WORLD:["Global",0,0],US:["United States",-99,38],EU:["Euro area",
 const layers={all:"All layers",policy:"Monetary policy",macro:"Macro data",energy:"Energy",industry:"Corporate & AI",trade:"Trade & supply",market:"Market commentary",geo:"Geopolitics"};
 const state={expanded:true,series:new Set(["N01","N02","N06","N08"]),view:"time",month:0,day:0,region:"all",layer:"all",narrative:"all",pick:null,page:0};
 const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const nav=[["time","◎","Time Machine","Global Economic Time Machine"],["river","≋","Narrative River","Narrative River"],["archive","▤","Publications","Research Archive Coverage"],["protocol","◇","Methodology","Research Protocol"]];
+const nav=[["time","◎","Time Machine","Global Economic Time Machine"],["river","≋","Narrative River","Narrative River"]];
 const asDate=(m,d)=>"2026-"+pad(m)+"-"+pad(d);
 const links=(url,label)=>'<a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+'</a>';
 const option=(val,text,selected)=>'<option value="'+safe(val)+'" '+(val===selected?"selected":"")+'>'+safe(text)+'</option>';

@@ -57,7 +57,7 @@ As of **21 December 2026 (KST)**. The archive includes 376 exported report group
 | **Narrative River** | How do narratives develop through sequences of economic events? | Initial timeline available; expanded research in development |
 | **Economic Domino** | Through which potential channels might economic shocks reach industries and markets? | Private research pilot; in development |
 | **Market Memory** | How do contemporaneous assessments compare with subsequent evidence? | Private research pilot; in development |
-| **Publications & Research Protocol** | What research coverage exists, and how is evidence assessed? | Public beta |
+
 
 The public beta provides 2,447 selected English research topics across 355 dates. The reader distinguishes retrospective reconstructions from original brief summaries and displays source links where recoverable, context and evidence limitations. These historical summaries are not individually verified facts. The full private research archive is not distributed by this repository.
 
@@ -117,6 +117,17 @@ flowchart TD
 ```
 
 ## Research methodology
+
+**Research protocol:** Preserve original publications, independently
+audit evidence, reconcile disagreements and test transmission
+mechanisms. Information availability is recorded separately from
+event dates; unknown release times are not assumed to precede
+the research cutoff.
+
+Monthly archive statistics and separate official-source
+reconstructions remain preserved in the repository:
+[Coverage](dist/coverage.js) · [Evidence](dist/evidence.js).
+
 
 1. **Preserve point-in-time information.** Retain the first-issued publication and its timestamps. Record later corrections, revisions and retrospective reconstructions separately.
 2. **Validate the evidence.** Compare claims with accessible sources and the information cutoff. A headline or snippet is not equivalent to inspecting an official release or a complete original article.
