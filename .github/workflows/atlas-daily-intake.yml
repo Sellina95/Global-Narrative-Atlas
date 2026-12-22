@@ -1,5 +1,4 @@
-name: Atlas Daily Intake - Staging
-
+name: Atlas Daily Intake and Publish
 on:
   schedule:
     - cron: "30 0 * * *"
@@ -9,28 +8,122 @@ on:
         description: "Optional KST date (YYYY-MM-DD)"
         required: false
         type: string
+      deploy_existing:
+        description: "Deploy existing public files only (no Notion intake)"
+        type: boolean
+        default: false
+      publish:
+        description: "Publish only after Pages source is GitHub Actions"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["dist/**"]
 
 permissions:
   contents: read
+concurrency:
+  group: atlas-pages-release
+  cancel-in-progress: false
 
 jobs:
-  staging:
+  prepare:
+    if: github.repository == 'Sellina95/Global-Narrative-Atlas' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      deploy: ${{ steps.mode.outputs.deploy }}
+      expected_sha: ${{ steps.package.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Run unit tests
+      - name: Determine release mode
+        id: mode
+        env:
+          READY: ${{ vars.ATLAS_PAGES_READY }}
+          AUTO: ${{ vars.ATLAS_AUTO_PUBLISH }}
+          MANUAL: ${{ inputs.publish }}
+          EVENT: ${{ github.event_name }}
         run: |
-          python3 -m unittest discover -s tests -p "test_atlas_notion_ingest.py" -v
-
-      - name: Read and stage daily report
+          deploy=false
+          if [[ "$READY" == true ]]; then
+            if [[ "$EVENT" == push || ( "$EVENT" == schedule && "$AUTO" == true ) || ( "$EVENT" == workflow_dispatch && "$MANUAL" == true ) ]]; then
+              deploy=true
+            fi
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: ${{ steps.mode.outputs.deploy == 'true' }}
+      - name: Run contract tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_atlas_*.py' -v
+          node --check dist/app.js
+          node --check dist/daily-public.js
+      - name: Validate daily release
+        if: github.event_name != 'push' && !(github.event_name == 'workflow_dispatch' && inputs.deploy_existing)
         env:
           NOTION_API_TOKEN: ${{ secrets.NOTION_API_TOKEN }}
           NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
           ATLAS_TARGET_DATE: ${{ inputs.target_date }}
+          APPLY: ${{ steps.mode.outputs.deploy }}
         run: |
-          python3 scripts/atlas_notion_ingest.py
+          if [[ "$APPLY" == true ]]; then
+            python3 -m scripts.atlas_public_release --apply
+          else
+            python3 -m scripts.atlas_public_release
+          fi
+      - name: Preserve public snapshot
+        if: steps.mode.outputs.deploy == 'true' && github.event_name != 'push' && !(github.event_name == 'workflow_dispatch' && inputs.deploy_existing)
+        run: |
+          if ! git diff --quiet -- dist/daily-public.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- dist/daily-public.js
+            git commit -m "Publish validated Atlas daily brief"
+            git push origin HEAD:main
+          fi
+      - name: Package public files only
+        if: steps.mode.outputs.deploy == 'true'
+        id: package
+        run: |
+          mkdir -p _site/dist
+          for file in app.js briefs.js coverage.js daily-public.js earth.jpg evidence.js globe.js index.html narratives.js reconstructed.js style.css; do
+            test -f "dist/$file" && test ! -L "dist/$file"
+            cp "dist/$file" "_site/dist/$file"
+          done
+          printf '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=dist/"><a href="dist/">Open Global Narrative Atlas</a></html>' > _site/index.html
+          echo "sha=$(sha256sum _site/dist/daily-public.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.mode.outputs.deploy == 'true'
+        with:
+          path: _site
+  deploy:
+    if: needs.prepare.outputs.deploy == 'true'
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to official GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify public reader payload
+        env:
+          EXPECTED_SHA: ${{ needs.prepare.outputs.expected_sha }}
+        run: |
+          for i in {1..10}; do
+            if curl -fsSL --max-time 20 "https://sellina95.github.io/Global-Narrative-Atlas/dist/daily-public.js?v=${GITHUB_RUN_ID}-${i}" -o /tmp/atlas-public.js; then
+              actual=$(sha256sum /tmp/atlas-public.js | cut -d' ' -f1)
+              if [[ "$actual" == "$EXPECTED_SHA" ]]; then echo "PASS: public payload verified"; exit 0; fi
+            fi
+            sleep 15
+          done
+          echo "FAIL: public payload not yet verified"
+          exit 1
