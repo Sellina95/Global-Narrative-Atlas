@@ -41,6 +41,10 @@ def valid_url(url):
 def source_urls(blocks):
     result=set()
     for b in blocks:
+        # Only ordinary top-level links from the first-issued section qualify.
+        # Never traverse children (tables, toggles, columns) or code blocks.
+        if b.get("type") not in {"paragraph", "bulleted_list_item", "numbered_list_item"}:
+            continue
         data=b.get(b.get("type",""),{})
         for item in data.get("rich_text",[]):
             url=item.get("href") or (item.get("text",{}).get("link") or {}).get("url")

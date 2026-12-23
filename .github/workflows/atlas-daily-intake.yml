@@ -1,7 +1,9 @@
 name: Atlas Daily Intake and Publish
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "37 0 * * *"
+    - cron: "37 1 * * *"
+    - cron: "7 3 * * *"
   workflow_dispatch:
     inputs:
       target_date:
