@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const dist=path.join(__dirname,"..","dist");
 const files=["coverage.js","briefs.js","reconstructed.js","evidence.js","narratives.js","daily-public.js","app.js"];
-function create(withFixture){
+function create(withFixture,simulatePublished=false){
  const elements=new Map();
  const doc={querySelector:selector=>{
    if(!elements.has(selector))elements.set(selector,{innerHTML:"",textContent:"",value:"",hidden:false,classList:{remove(){},toggle(){return false}},setAttribute(){},scrollIntoView(){}});
@@ -11,12 +11,18 @@ function create(withFixture){
  const context=vm.createContext({document:doc,window:{scrollTo(){}},globeMarkup:()=>"<div>Globe stub</div>",initGlobe(){},focusRegion(){},console});
  const run=source=>vm.runInContext(source,context);
  for(const file of files){
-   if(file==="app.js"&&withFixture)run(`dailyPublications.push({date:"2027-01-01",topics:[{...dailyPublications[0].topics[0],date:"2027-01-01",id:"daily-2027-01-01-01",title:"PRIVATE ROLLOVER FIXTURE",themes:["N01"],regions:["US"]}]});`);
+   if(file==="app.js"){
+     // Exercise a populated future archive even before real 2027 publications exist.
+     if(simulatePublished)run(`for(const date of ["2027-01-01","2027-01-02","2028-01-01"]){if(!dailyPublications.some(d=>d.date===date))dailyPublications.push({date,topics:[{...dailyPublications[0].topics[0],date,id:"simulated-published-"+date,title:"SIMULATED EXISTING PUBLICATION",themes:["N01"],regions:["US"]}]})}`);
+     // Controlled scenario removes later publications from this VM only, never from disk.
+     if(withFixture)run(`dailyPublications.splice(0,dailyPublications.length,...dailyPublications.filter(d=>d.date<"2027-01-01"));dailyPublications.push({date:"2027-01-01",topics:[{...dailyPublications[0].topics[0],date:"2027-01-01",id:"daily-2027-01-01-01",title:"PRIVATE ROLLOVER FIXTURE",themes:["N01"],regions:["US"]}]});`);
+   }
    run(fs.readFileSync(path.join(dist,file),"utf8"));
  }
  return {run,el:doc.querySelector};
 }
-const fixture=create(true);
+function checkRollover(simulatePublished){
+const fixture=create(true,simulatePublished);
 const {run,el}=fixture;
 assert.equal(run("state.year"),2027);assert.equal(run("activeYearData.originalCount"),1);
 assert.equal(run("activeYearData.evidence.length"),1);
@@ -60,7 +66,30 @@ assert.equal(run("state.view"),"time");
 assert.equal(run("daysInYear(2028)"),366);
 assert.equal(run("daysInYear(2027)"),365);
 console.log("PASS: 2026 counts, 14 reconstructions, chart/map preservation, leap-year handling and year-safe navigation");
+}
+checkRollover(false);
+checkRollover(true);
+console.log("PASS: isolated rollover scenario with and without existing future publications");
 const baseline=create(false);
 assert.equal(baseline.run("state.year"),baseline.run("availableYears.at(-1)"));
 assert.doesNotMatch(baseline.el("#content").innerHTML,/PRIVATE ROLLOVER FIXTURE/);
 console.log("PASS: no fixture in real reader data");
+
+const populated=create(false,true);
+assert.equal(populated.run("state.year"),populated.run("availableYears.at(-1)"));
+populated.el("#researchYear").onchange({target:{value:"2027"}});
+assert.equal(populated.run("state.year"),2027);
+assert.equal(populated.run("activeYearData.originalCount"),populated.run("dailyPublications.filter(d=>d.date.startsWith('2027-')).length"));
+assert.match(populated.el("#content").innerHTML,/2027/);
+assert.doesNotMatch(populated.el("#content").innerHTML,/PRIVATE ROLLOVER FIXTURE/);
+populated.run("reset(1,2)");
+assert.equal(populated.run("scope().every(r=>r.date==='2027-01-02')"),true);
+assert.ok(populated.run("scope().length")>0);
+console.log("PASS: populated 2027 archive retains its own dates and actual counts");
+
+const css=fs.readFileSync(path.join(dist,"style.css"),"utf8");
+// Static regression guard only. Browser viewport visibility still requires live testing.
+assert.doesNotMatch(css,/\.header-right\s*\{[^}]*display\s*:\s*none\b/);
+assert.match(css,/header\{flex-direction:column;align-items:stretch;gap:8px\}/);
+assert.match(css,/@media\(max-width:900px\)\{\.header-right \.research-year-control\{justify-content:flex-start;flex-wrap:wrap\}\}/);
+console.log("PASS: responsive CSS no longer hides the research-year ancestor");
