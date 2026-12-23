@@ -91,8 +91,8 @@ def read_history(path):
 def run(target, apply):
     if date.fromisoformat(target).isoformat()!=target or target>kst_today():
         reject("Invalid or future date")
-    if target<"2026-12-22" or target>"2026-12-31":
-        reject("Date outside supported new-release range; 2027 requires year navigation")
+    if target<"2026-12-22":
+        reject("Date precedes supported daily-release range")
     token=os.environ.get("NOTION_API_TOKEN")
     parent=os.environ.get("NOTION_PARENT_PAGE_ID")
     if not token or not parent: reject("Missing Notion connection")
