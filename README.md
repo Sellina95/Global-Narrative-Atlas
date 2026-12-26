@@ -38,6 +38,47 @@ Global Narrative Atlas (GNA) is an independent research and visualization projec
 
 The objective is not to predict market prices. It is to examine how global economic narratives emerge, evolve and interact — while distinguishing documented observations, interpretations and subsequent verification.
 
+## Explore the platform
+
+| Module | Start here |
+| --- | --- |
+| **[Time Machine](https://sellina95.github.io/Global-Narrative-Atlas/dist/)** | Explore economic developments by date and geography. |
+| **[Narrative River](https://sellina95.github.io/Global-Narrative-Atlas/dist/?view=river)** | Follow the evolution of economic narratives across time. |
+| **[Economic Domino](https://sellina95.github.io/Global-Narrative-Atlas/dist/domino.html)** | Explore potential transmission pathways, observed outcomes and evidence limitations. |
+
+### Example research journey
+
+An economic event enters the archive, such as an interruption to crude oil exports. Economic Domino organizes possible transmission channels, indicators to watch, conditional scenarios and subsequently reported outcomes. The reader can inspect sources and distinguish retrospective analysis from a forecast issued before the outcome.
+
+### Feature status
+
+| Module | Research question | Current status |
+| --- | --- | --- |
+| **Global Economic Time Machine** | What developments were reported on a selected date? | Public beta |
+| **Interactive Earth Explorer** | Where are the selected economic developments associated geographically? | Public beta |
+| **Featured Research Narratives** | Which structural themes are being monitored? | Public beta |
+| **Narrative Evolution** | How often do candidate narratives appear in the research archive across months? | Public beta, preliminary classification |
+| **Narrative River** | How do narratives develop through sequences of economic events? | Initial timeline available; expanded research in development |
+| **Economic Domino** | Through which potential channels might economic shocks reach industries and markets? | English historical beta committed to main; Pages verification pending |
+| **Market Memory** | How do contemporaneous assessments compare with subsequent evidence? | Private research pilot; in development |
+
+
+The 21 December 2026 snapshot contains 2,447 selected English research topics across 355 dates. The reader distinguishes retrospective reconstructions from original brief summaries and displays source links where recoverable, context and evidence limitations. These historical summaries are not individually verified facts. The full private research archive is not distributed by this repository.
+
+## Economic Domino
+
+Economic Domino organizes 270 selected historical economic events from the 2026 research archive, including 30 featured events. The English historical beta presents potential transmission pathways, observed outcomes, indicators to watch, conditional scenarios, and source and methodology notes where available. These are selected research records, not an exhaustive event universe or validated causal forecasts.
+
+Retrospective analysis is not a contemporaneous forecast. Public evidence limitations and withheld values must remain visible. The private research corpus is not included in the public release. Automated selection and publication of new Domino events remain future work.
+
+## Research at a glance — archived snapshot
+
+| **378** | **355 / 365** | **8** | **2,447** |
+| :---: | :---: | :---: | :---: |
+| Original report groups | Research dates in 2026 | Research narratives | Public English brief topics |
+
+As of **21 December 2026 (KST)**. The archive includes 376 exported report groups from 11 January–19 December, one separately recovered 20 December report and one 21 December intake. These are archive-coverage figures, not counts of unique events or confirmed market impacts. The 355 covered dates consist of 341 original publication dates and 14 separately reconstructed dates. The public reader contains 2,427 topics from original reports and 20 retrospective topics. Reconstructed dates are not counted as original publications.
+
 ## Design Philosophy
 
 ### From Information Availability to Knowledge Discoverability
@@ -73,35 +114,6 @@ Users should be able to devote more of their attention to understanding the econ
 We do not seek to simplify economic reality at the expense of accuracy. We seek to make its complexity more accessible through intuitive exploration, transparent evidence, and structured reasoning.
 
 **Our goal is not to eliminate complexity, but to make complexity navigable.**
-
-## Research at a glance
-
-| **378** | **355 / 365** | **8** | **2,447** |
-| :---: | :---: | :---: | :---: |
-| Original report groups | Research dates in 2026 | Research narratives | Public English brief topics |
-
-As of **21 December 2026 (KST)**. The archive includes 376 exported report groups from 11 January–19 December, one separately recovered 20 December report and one 21 December intake. These are archive-coverage figures, not counts of unique events or confirmed market impacts. The 355 covered dates consist of 341 original publication dates and 14 separately reconstructed dates. The public reader contains 2,427 topics from original reports and 20 retrospective topics. Reconstructed dates are not counted as original publications.
-
-## Explore the platform
-
-| Module | Research question | Current status |
-| --- | --- | --- |
-| **Global Economic Time Machine** | What developments were reported on a selected date? | Public beta |
-| **Interactive Earth Explorer** | Where are the selected economic developments associated geographically? | Public beta |
-| **Featured Research Narratives** | Which structural themes are being monitored? | Public beta |
-| **Narrative Evolution** | How often do candidate narratives appear in the research archive across months? | Public beta, preliminary classification |
-| **Narrative River** | How do narratives develop through sequences of economic events? | Initial timeline available; expanded research in development |
-| **Economic Domino** | Through which potential channels might economic shocks reach industries and markets? | English release candidate; public deployment pending |
-| **Market Memory** | How do contemporaneous assessments compare with subsequent evidence? | Private research pilot; in development |
-
-
-The public beta provides 2,447 selected English research topics across 355 dates. The reader distinguishes retrospective reconstructions from original brief summaries and displays source links where recoverable, context and evidence limitations. These historical summaries are not individually verified facts. The full private research archive is not distributed by this repository.
-
-## Economic Domino
-
-Economic Domino organizes 270 selected historical economic events from the 2026 research archive, including 30 featured events. The English release candidate presents potential transmission pathways, observed outcomes, indicators to watch, conditional scenarios, and source and methodology notes where available. These are selected research records, not an exhaustive event universe or validated causal forecasts.
-
-Retrospective analysis is not a contemporaneous forecast. Public evidence limitations and withheld values must remain visible. The private research corpus is not included in the public release. Automated selection and publication of new Domino events remain future work.
 
 ## Featured research narratives
 
@@ -217,12 +229,31 @@ The research archive is the input universe, not an exhaustive census of global n
 - [x] Integrate 14 retrospective date slots, separately labeled; independent review limitations retained
 - [ ] Automated English reader generation, thematic classification and publication
 - [ ] **Narrative River** — deeper event linkage and narrative evolution research
-- [x] **Economic Domino** — English historical research release candidate
+- [x] **Economic Domino** — English historical research beta integrated into main
 - [ ] Economic Domino public deployment verification and automated event intake
 - [ ] **Market Memory** — point-in-time assessments compared with subsequent verified outcomes
 - [ ] Country Intelligence, source health tracking and event deduplication
 
 ## Technical architecture & local use
+
+| Layer | Implementation |
+| --- | --- |
+| Public reader | Static HTML, CSS and JavaScript |
+| Visualization | Interactive globe and Canvas-based Economic Domino graphics |
+| Research intake and validation | Python |
+| Deployment | GitHub Actions and GitHub Pages |
+| Research workspace | Notion; private research and audit records |
+
+### Regression checks
+
+```bash
+python -m unittest discover -s tests -v
+node --check dist/app.js
+node tests/test_atlas_year_ui.cjs
+```
+
+The 26 December 2026 QA run passed 26 Python tests and the UI regression suite, including year boundaries and navigation between modules. These tests do not establish factual accuracy or full browser compatibility. The static `dist/` directory is the public deployment payload; private research files are not required to run it.
+
 
 The public portfolio application is a static HTML/CSS/JavaScript interface with NASA-derived Earth imagery. The research intake uses Python and GitHub Actions. No API keys or backend are required to run the static public beta locally.
 
