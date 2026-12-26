@@ -145,8 +145,8 @@
 .domino-content .step>summary{display:block;list-style:none;padding:12px 14px;font-weight:400;min-height:0}
 .domino-content .step>summary::-webkit-details-marker{display:none}
 .domino-content .step>summary b{font-size:16.5px;display:flex;justify-content:space-between;gap:10px}
-.domino-content .step>summary b:after{content:"카드 보기";flex:none;color:var(--cyan);font-size:13px;font-weight:600}
-.domino-content .step[open]>summary b:after{content:"접기"}
+.domino-content .step>summary b:after{content:"View card";flex:none;color:var(--cyan);font-size:13px;font-weight:600}
+.domino-content .step[open]>summary b:after{content:"Collapse"}
 .domino-content .step>summary p{color:#dfe6f1;font-size:14.5px;line-height:1.45;margin-top:2px}
 .domino-content .step>summary small{display:block;color:var(--soft);font-size:13px;margin-top:5px}
 .domino-content .rows{display:grid;gap:8px;padding:0 10px 10px}
@@ -557,6 +557,38 @@
 .domino-content [hidden]{display:none!important}
 .domino-content .card{border-radius:6px}
 .domino-content .home-chain span{min-width:0}
+
+/* Public beta QA: event detail spacing */
+.domino-content .stage2 > .sc3 {
+    margin: 12px 0 0;
+    min-width: 0;
+}
+.domino-content .stage2 > .sc3 canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* Public beta QA: compact event report */
+.domino-content .stage2 .ask2 {
+    max-width: 100%;
+}
+.domino-content .stage2 .ask2 h1 {
+    font-size: clamp(20px, 3vw, 28px) !important;
+    line-height: 1.4;
+}
+.domino-content .stage2 > .sc3 {
+    width: 70%;
+    max-width: 680px;
+    margin: 8px auto 0;
+}
+.domino-content .stage2 {
+    padding: 16px;
+}
+@media (max-width: 600px) {
+    .domino-content .stage2 > .sc3 {
+        width: 100%;
+    }
+}
 </style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><div class="brandmark">◉</div><div><b>GLOBAL NARRATIVE</b><strong>ATLAS<span>.</span></strong></div></div><div class="side-label">EXPLORE</div><button id="mobileNavToggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="atlasGlobalNav">☰ Menu</button><nav id="atlasGlobalNav"><button type="button" data-atlas-href="index.html"><span class="ico">◎</span>Time Machine</button><button type="button" data-atlas-href="index.html?view=river"><span class="ico">≋</span>Narrative River</button><button type="button" class="active" aria-current="page" data-atlas-href="domino.html"><span class="ico">◇</span>Economic Domino</button></nav><div class="side-bottom"><a class="credit-name" href="https://www.linkedin.com/in/seyeon8143" target="_blank" rel="noopener noreferrer">Seyeon Kim</a><div class="credit-role">Founder &amp; Research Lead</div><a class="protocol-link" href="https://github.com/Sellina95/Global-Narrative-Atlas#readme" target="_blank" rel="noopener noreferrer">GitHub README ↗</a></div></aside><main><header><div><div class="eyebrow">GLOBAL ECONOMIC INTELLIGENCE</div><h1 id="pageTitle">Economic Domino</h1><p id="subtitle">Explore economic transmission pathways and observed outcomes.</p></div><div class="header-right"><span class="live">RESEARCH</span><div>RESEARCH ARCHIVE</div></div></header><div class="domino-content"><nav id="nav" aria-label="Economic Domino views"></nav><div class="wrap"><div class="view" id="v-home"></div><div class="view" id="v-push" hidden></div><div class="view" id="v-case" hidden><a class="bk" href="#push">Choose another domino</a><div class="pills" id="events" role="group" aria-label="Choose an event"></div>
 <section class="card" id="stage"><div id="ask"></div><div class="sc3" id="cs"></div><div id="cap" aria-live="polite"></div><div id="act"></div><p id="hint"></p></section>
 <p class="study" id="study"></p>
@@ -818,7 +850,7 @@ let now1=0,tab1='map';
 const VD={ok:['PASS','ok','✓','Happened'],no:['FAIL','no','✕','Differed'],mix:['UNKNOWN','un','△','Partly'],un:['UNKNOWN','un','?','Not confirmed']},DW={'↑':'Up','↓':'Down','→':'Flat'};
 const srcL=u=>u?u[1]?`<a href="${url(u[1])}">${esc(u[0])}</a>`:esc(u[0]):'';
 function pathV(d){return `<div class="fl"><div class="ev"><b>${esc(d.start)}</b><span class="tag">Start</span></div>${d.s.map((g,i)=>`<div class="hy serial"><i></i>${now1?'What actually happened along the same path':'Hypothesis · leads to the next stage'}</div><details class="step serial" style="--h:${HU[i%5]}"${now1?' open':''}><summary><b>${esc(g.n)}</b><p>${esc(g.y)}</p>${now1?'':`<small>${g.r.map(q=>esc(q.n)+' '+tint(q.d)).join(' · ')}</small>`}</summary><div class="rows">${g.r.map(q=>{const v=VD[q.v];return now1?`<div class="r ${v[0]}"><span class="t">${esc(q.n)}${`<span class="tag ${v[0]}">${v[2]} ${v[3]}</span>`}</span><p>${esc(q.a)}</p><small class="so">Direction considered ${tint(q.d+' '+DW[q.d])}${q.u?'. Source: '+srcL(q.u):''}</small></div>`:`<div class="r"><span class="t">${esc(q.n)}<b>${tint(q.d+' '+DW[q.d])}</b></span></div>`}).join('')}</div></details>`).join('')}</div>`}
-function detailV(x,d){const P={map:`<section class="card key2"><p class="what">${esc(x.sentence)}</p><h2 class="hh">${esc(now1?d.a:d.b)}</h2>${now1?`<p>${esc(d.t)}</p>`:''}</section><section class="card"><div class="hd"><h2>${now1?'What actually happened':'How it could spread'}</h2><button data-f="all">${now1?'Collapse all':'Expand all'}</button></div>${pathV(d)}<p class="note">${now1?'This lines up things that happened around the same time. We have not confirmed that the previous stage caused them.':'Dotted lines are hypotheses, not confirmed cause and effect.'}</p></section>`,
+function detailV(x,d){const P={map:`${now1?'':`<section class="card key2"><p class="what">${esc(x.sentence)}</p><h2 class="hh">${esc(d.b)}</h2></section>`}<section class="card"><div class="hd"><h2>${now1?'What actually happened':'How it could spread'}</h2><button data-f="all">${now1?'Collapse all':'Expand all'}</button></div>${pathV(d)}<p class="note">${now1?'This lines up things that happened around the same time. We have not confirmed that the previous stage caused them.':'Dotted lines are hypotheses, not confirmed cause and effect.'}</p></section>`,
  watch:`<section class="card"><h2>What to watch</h2>${d.w.map(w=>`<div class="wa"><b>${esc(w[0])}</b><p>${esc(w[1])}</p></div>`).join('')}</section>`,
  scn:`<section class="card"><h2>${now1?'Scenario closest to what happened':'Scenarios to consider'}</h2>${now1&&d.open?`<p class="what">${esc(d.open)}</p>`:''}${d.c.map(c=>`<div class="wa sn${now1&&c[2]?' hit':''}"><b>${esc(c[0])}${now1&&c[2]?' <span class="tag PASS">Closest</span>':''}</b><p>Condition: ${esc(c[1])}</p></div>`).join('')}</section>`,
  src:`<section class="card"><h2>Sources</h2><ul class="src2">${[...new Map([...d.s.flatMap(g=>g.r.map(q=>q.u)).filter(Boolean),...x.sources].map(u=>[u[1]||u[0],u])).values()].map(u=>`<li>${srcL(u)}</li>`).join('')}</ul><h2>How this was compiled</h2><p class="what">Compiled by Claude on ${esc(d.on||'Dec 26, 2026')} with the outcome already known. This is not a forecast made in advance, so no accuracy score is given. Rows without a link were written from the items we collected.${x.note?' '+esc(x.note):''}</p></section>`};

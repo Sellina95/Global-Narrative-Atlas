@@ -2,13 +2,20 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const dist=path.join(__dirname,"..","dist");
 const files=["coverage.js","briefs.js","reconstructed.js","evidence.js","narratives.js","daily-public.js","app.js"];
-function create(withFixture,simulatePublished=false){
+function create(withFixture,simulatePublished=false,search=""){
  const elements=new Map();
+ const location={search,href:""};
+ const makeElement=()=>({
+   innerHTML:"",
+   children:[],
+   appendChild(child){this.children.push(child)},
+   onclick:null
+ });
  const doc={querySelector:selector=>{
-   if(!elements.has(selector))elements.set(selector,{innerHTML:"",textContent:"",value:"",hidden:false,classList:{remove(){},toggle(){return false}},setAttribute(){},scrollIntoView(){}});
+   if(!elements.has(selector))elements.set(selector,{innerHTML:"",children:[],appendChild(child){this.children.push(child)},textContent:"",value:"",hidden:false,classList:{remove(){},toggle(){return false}},setAttribute(){},scrollIntoView(){}});
    return elements.get(selector);
- },querySelectorAll:()=>[]};
- const context=vm.createContext({document:doc,window:{scrollTo(){}},globeMarkup:()=>"<div>Globe stub</div>",initGlobe(){},focusRegion(){},console});
+ },querySelectorAll:()=>[],createElement:makeElement};
+ const context=vm.createContext({URLSearchParams,location,document:doc,window:{scrollTo(){}},globeMarkup:()=>"<div>Globe stub</div>",initGlobe(){},focusRegion(){},console});
  const run=source=>vm.runInContext(source,context);
  for(const file of files){
    if(file==="app.js"){
@@ -19,7 +26,7 @@ function create(withFixture,simulatePublished=false){
    }
    run(fs.readFileSync(path.join(dist,file),"utf8"));
  }
- return {run,el:doc.querySelector};
+ return {run,el:doc.querySelector,location};
 }
 function checkRollover(simulatePublished){
 const fixture=create(true,simulatePublished);
@@ -93,3 +100,19 @@ assert.doesNotMatch(css,/\.header-right\s*\{[^}]*display\s*:\s*none\b/);
 assert.match(css,/header\{flex-direction:column;align-items:stretch;gap:8px\}/);
 assert.match(css,/@media\(max-width:900px\)\{\.header-right \.research-year-control\{justify-content:flex-start;flex-wrap:wrap\}\}/);
 console.log("PASS: responsive CSS no longer hides the research-year ancestor");
+
+// Economic Domino navigation regression
+const domino=create(false);
+const menu=domino.el("#nav").children.at(-1);
+assert.match(menu.innerHTML,/Economic Domino/);
+menu.onclick();
+assert.equal(domino.location.href,"domino.html");
+console.log("PASS: Economic Domino navigation");
+
+const returned=create(false,false,"?view=river");
+assert.equal(returned.run("state.view"),"river");
+console.log("PASS: Narrative River return route");
+
+const unknown=create(false,false,"?view=unknown");
+assert.equal(unknown.run("state.view"),"time");
+console.log("PASS: unknown view falls back to Time Machine");
