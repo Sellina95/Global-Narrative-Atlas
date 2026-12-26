@@ -1,3 +1,12 @@
+
+const regionFlags = {
+ WORLD:"🌐", US:"🇺🇸", EU:"🇪🇺", ME:"🌍",
+ KR:"🇰🇷", CN:"🇨🇳", JP:"🇯🇵", GB:"🇬🇧",
+ IN:"🇮🇳", DE:"🇩🇪", FR:"🇫🇷", CA:"🇨🇦",
+ RU:"🇷🇺", UA:"🇺🇦", AU:"🇦🇺", MX:"🇲🇽",
+ BR:"🇧🇷", TW:"🇹🇼", VE:"🇻🇪"
+};
+
 "use strict";
 // Orthographic globe, with an equirectangular NASA Blue Marble basemap.
 // Camera and marker positions use the same spherical coordinate transform.
@@ -19,7 +28,7 @@ function groupRegions(items){
 }
 function globeMarkup(items){
  const counts=groupRegions(items);
- return '<div class="globe-stage"><div class="globe-hud"><span class="hud-dot"></span> EARTH / ORTHOGRAPHIC <small>HISTORICAL RESEARCH</small></div><div class="globe-actions"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="globeReset" aria-label="Reset globe orientation">⌖</button></div><canvas id="earthCanvas" tabindex="0" aria-label="Rotatable globe. Arrow keys rotate; plus and minus zoom."></canvas><div id="globeMarkers"></div><span class="globe-instructions">Drag to rotate · Scroll to zoom</span><span class="globe-coord" id="globeCoord"></span><div id="globeError" hidden>Earth imagery unavailable. Use the region buttons below.</div></div><div class="geo-strip"><span class="geo-label">REGIONS</span>'+Object.entries(counts).map(([k,o])=>'<button class="region-chip '+(state.region===k?"chosen":"")+'" data-region="'+k+'"><i style="background:'+layerColors[Object.keys(o.types).sort((a,b)=>o.types[b]-o.types[a])[0]]+'"></i>'+safe(regions[k][0])+' <b>'+o.n+'</b></button>').join("")+(Object.keys(counts).length?'':'<span>No regions for this selection</span>')+'</div>';
+ return '<div class="globe-stage"><div class="globe-hud"><span class="hud-dot"></span> EARTH / ORTHOGRAPHIC <small>HISTORICAL RESEARCH</small></div><div class="globe-actions"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="globeReset" aria-label="Reset globe orientation">⌖</button></div><canvas id="earthCanvas" tabindex="0" aria-label="Rotatable globe. Arrow keys rotate; plus and minus zoom."></canvas><div id="globeMarkers"></div><span class="globe-instructions">Drag to rotate · Scroll to zoom</span><span class="globe-coord" id="globeCoord"></span><div id="globeError" hidden>Earth imagery unavailable. Use the region buttons below.</div></div><div class="geo-strip"><span class="geo-label">REGIONS</span>'+Object.entries(counts).map(([k,o])=>'<button class="region-chip '+(state.region===k?"chosen":"")+'" data-region="'+k+'"><span class="region-flag" aria-hidden="true">'+(regionFlags[k]||"🌐")+'</span>'+safe(regions[k][0])+' <b>'+o.n+'</b></button>').join("")+(Object.keys(counts).length?'':'<span>No regions for this selection</span>')+'</div>';
 }
 function focusRegion(k){if(k!=="all"&&k!=="WORLD"&&regions[k]){camera.lon=regions[k][1];camera.lat=regions[k][2];camera.zoom=1}}
 function initGlobe(items,onRegion){
