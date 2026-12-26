@@ -38,6 +38,42 @@ Global Narrative Atlas (GNA) is an independent research and visualization projec
 
 The objective is not to predict market prices. It is to examine how global economic narratives emerge, evolve and interact — while distinguishing documented observations, interpretations and subsequent verification.
 
+## Design Philosophy
+
+### From Information Availability to Knowledge Discoverability
+
+The availability of information does not guarantee understanding, just as the existence of a feature does not guarantee its usability.
+
+In an increasingly information-rich world, the challenge is not always finding more information. It is knowing which information matters, why it matters, and how it connects to the broader global economy.
+
+For example, a reader may encounter news about an appreciating Japanese yen without understanding its potential relationship to carry trades, global capital flows, sovereign bond markets, or equity market volatility. Discovering these relationships often requires searching across multiple sources, studying explanatory materials, and knowing which economic concepts to investigate in the first place.
+
+Global Narrative Atlas was conceived to reduce this barrier.
+
+### Designed for Both Professionals and Non-Specialists
+
+For individuals without specialized financial knowledge, the platform aims to explain why economic developments matter, how their effects may propagate across markets, and which indicators deserve further attention.
+
+For financial professionals, it aims to provide an intuitive environment for exploring cross-market relationships, organizing economic developments, and examining research outside their immediate areas of specialization, while minimizing the time required to learn the platform itself.
+
+The objective is not merely to help users find answers to questions they already have, but also to help them discover questions they have yet to ask.
+
+### Strategic Positioning and Deliberate Scope
+
+Global Narrative Atlas is not intended to replicate or replace institutional financial platforms. Professional financial systems provide real-time market data, proprietary datasets, extensive financial coverage, quantitative analytics, portfolio risk management, and trade execution. These capabilities serve important purposes within institutional financial markets.
+
+Rather than competing on information speed, data volume, market coverage, or execution capabilities, the project focuses on economic context, knowledge discoverability, transmission mechanisms, conditional scenarios, and the systematic comparison of expectations with observed outcomes.
+
+Its scope is deliberately defined around these research objectives rather than reproducing the full capabilities of an institutional financial terminal. The project is intended to complement existing financial information systems by reducing the knowledge barriers involved in understanding and connecting economic information.
+
+### Core Design Philosophy
+
+Users should be able to devote more of their attention to understanding the economy and less to learning how to navigate the tools used to study it.
+
+We do not seek to simplify economic reality at the expense of accuracy. We seek to make its complexity more accessible through intuitive exploration, transparent evidence, and structured reasoning.
+
+**Our goal is not to eliminate complexity, but to make complexity navigable.**
+
 ## Research at a glance
 
 | **378** | **355 / 365** | **8** | **2,447** |
@@ -55,11 +91,17 @@ As of **21 December 2026 (KST)**. The archive includes 376 exported report group
 | **Featured Research Narratives** | Which structural themes are being monitored? | Public beta |
 | **Narrative Evolution** | How often do candidate narratives appear in the research archive across months? | Public beta, preliminary classification |
 | **Narrative River** | How do narratives develop through sequences of economic events? | Initial timeline available; expanded research in development |
-| **Economic Domino** | Through which potential channels might economic shocks reach industries and markets? | Private research pilot; in development |
+| **Economic Domino** | Through which potential channels might economic shocks reach industries and markets? | English release candidate; public deployment pending |
 | **Market Memory** | How do contemporaneous assessments compare with subsequent evidence? | Private research pilot; in development |
 
 
 The public beta provides 2,447 selected English research topics across 355 dates. The reader distinguishes retrospective reconstructions from original brief summaries and displays source links where recoverable, context and evidence limitations. These historical summaries are not individually verified facts. The full private research archive is not distributed by this repository.
+
+## Economic Domino
+
+Economic Domino organizes 270 selected historical economic events from the 2026 research archive, including 30 featured events. The English release candidate presents potential transmission pathways, observed outcomes, indicators to watch, conditional scenarios, and source and methodology notes where available. These are selected research records, not an exhaustive event universe or validated causal forecasts.
+
+Retrospective analysis is not a contemporaneous forecast. Public evidence limitations and withheld values must remain visible. The private research corpus is not included in the public release. Automated selection and publication of new Domino events remain future work.
 
 ## Featured research narratives
 
@@ -144,6 +186,28 @@ reconstructions remain preserved in the repository:
 
 The March–November audit inventory contains 1,974 records (1,949 claim audits and 25 omission candidates). These are audit workload counts, not accuracy statistics. GPT did not exhaustively independently audit every April–November claim. Timing and source-access limitations remain part of the research record.
 
+## Methodological Foundations & Research References
+
+The project draws conceptual inspiration from public research and existing analytical approaches. The following references were recorded during research design; they are not claims of institutional endorsement, licensed data access, model replication, or validated equivalence.
+
+| Reference | Research concept considered |
+| --- | --- |
+| IMF — 2012 Spillover Report | Distinguishing economic shocks from cross-border transmission channels |
+| OECD — Inter-Country Input-Output Tables (ICIO) | Direct and indirect industry dependencies |
+| BIS — Does the financial channel of exchange rates offset the trade channel? | Competing, amplifying and offsetting transmission mechanisms |
+| Bloomberg — macro scenario analysis (SHOK / MAC3 / PORT) | Linking macro shocks to market risk factors; conceptual reference only |
+| MSCI — Macro Finance Analyzer | Conditional macro-financial scenarios; conceptual reference only |
+| [RavenPack — Event Trading Using Market Response](https://www.ravenpack.com/research/event-trading-using-market-response/) | Event-related market response research |
+| [Wharton WRDS — Event Study](https://wrds-www.wharton.upenn.edu/pages/analytics/us-intraday-second-by-second-event-study/) | Event-window research; no claim of an implemented statistical event study |
+| [GDELT — Mapping a World in Motion](https://blog.gdeltproject.org/mapping-a-world-in-motion-a-daily-dashboard-of-global-conflict/) | Geographic and temporal event exploration |
+| [Harvard Growth Lab — Globe of Economic Complexity](https://globe.cid.harvard.edu/) | Interactive economic geography |
+
+The named institutional methods are conceptual references from the design record, not a common institutional taxonomy. Exact primary-document citations for the IMF, OECD, BIS, Bloomberg and MSCI entries remain to be completed. Atlas uses its own editorial selection and classification rules; it does not claim to reproduce proprietary news-ranking or classification algorithms.
+
+### News selection and classification
+
+The research archive is the input universe, not an exhaustive census of global news. Candidate events are assessed for economic significance and plausible transmission across countries, industries or financial markets. Related reports may describe the same event; article counts are not unique event counts. Theme tags may overlap. Selection, transmission hypotheses and observed outcomes are separate research judgments. Independent AI review and research-lead approval support the process, but agreement is not proof of accuracy or causality.
+
 ## Development roadmap
 
 - [x] Interactive 3D globe and date-based research exploration
@@ -153,7 +217,8 @@ The March–November audit inventory contains 1,974 records (1,949 claim audits 
 - [x] Integrate 14 retrospective date slots, separately labeled; independent review limitations retained
 - [ ] Automated English reader generation, thematic classification and publication
 - [ ] **Narrative River** — deeper event linkage and narrative evolution research
-- [ ] **Economic Domino** — source-backed transmission hypotheses, counterevidence and competing explanations
+- [x] **Economic Domino** — English historical research release candidate
+- [ ] Economic Domino public deployment verification and automated event intake
 - [ ] **Market Memory** — point-in-time assessments compared with subsequent verified outcomes
 - [ ] Country Intelligence, source health tracking and event deduplication
 
