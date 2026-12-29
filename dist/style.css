@@ -113,6 +113,8 @@ button,select{background:#0e131a;border-color:#2b3944;border-radius:4px}.filters
 .development-date{color:#9eb8c7;font-size:12px;font-weight:650;letter-spacing:.035em;padding-top:3px}
 .development-text h3{font-size:18px;font-weight:650;margin:0 0 5px;color:#e1eaf0}
 .development-text p{font-size:14px;color:#b9cad4;line-height:1.5;margin:0}
+.candidate-label.context{color:#9eb8c7}.development-text p.stage-from{color:#8fa6b3;margin:0 0 3px}
+.river-insight.year-brief small{color:var(--tc,#65daca);font-weight:600}.river-insight.year-brief p{margin:8px 0 0;font-size:15px;line-height:1.65;color:#dbe6ec}
 .candidate-label{display:inline-block;color:#d8ad6f;font-size:11px;margin:0 0 5px}
 .development-chevron,.river-disclosure>summary::after{width:8px;height:8px;border-right:1.5px solid #9eb5c2;border-bottom:1.5px solid #9eb5c2;transform:rotate(45deg);margin:8px 3px 0;justify-self:end}
 .development-stage[open]>summary .development-chevron,.river-disclosure[open]>summary::after{transform:rotate(225deg)}

@@ -51,12 +51,6 @@ const narrativeResearch={
    {start:"2026-08-11",end:"2026-08-21",title:"Who bears the risk?",summary:"Briefs increasingly discussed guarantees, off-balance-sheet structures and debt maturities rather than funding volume alone.",limit:"Source access is incomplete; the August reporting-format change may contribute to this shift. A candidate in the archive, not a confirmed market turning point."},
    {start:"2026-10-12",end:"2026-10-16",title:"Funding conditions under scrutiny",summary:"Briefs described weaker issuance and credit-price pressure alongside concerns about concentrated funding exposure.",limit:"The issuance and bond-price claims were not independently verified here. Lower issuance need not mean lower investment. A candidate in the archive."}
   ],
-  stages:[
- {id:"early",period:"JAN – FEB",title:"Early questions about returns",summary:"The briefs already raised questions about investment returns and external financing.",ids:["ai-1","ai-2","ai-3"]},
- {id:"june",period:"JUN",title:"Financing under scrutiny",summary:"International debt issuance received attention; other drivers of yields remained important.",ids:["ai-4","ai-5"]},
- {id:"august",period:"11–21 AUG",title:"Who bears the risk?",summary:"Briefs increasingly discussed guarantees, off-balance-sheet structures and debt maturities rather than funding volume alone.",limit:"Source access is incomplete; the August reporting-format change may contribute to this shift. A candidate in the archive, not a confirmed market turning point.",ids:["ai-7","ai-8","ai-9","ai-10","ai-11"]},
- {id:"october",period:"12–16 OCT",title:"Funding conditions under scrutiny",summary:"Briefs described weaker issuance and credit-price pressure alongside concerns about concentrated funding exposure.",limit:"The issuance and bond-price claims were not independently verified here. Lower issuance need not mean lower investment. A candidate in the archive.",ids:["ai-13","ai-14","ai-15","ai-16"]}
- ],
   observations:[
    ["2026-01-22","returns","support","Return questions already present","The brief discussed whether AI spending could generate adequate returns.","Archive only","No citation recovered; establishes an editorial question, not a market finding.","",""],
    ["2026-01-28","funding","support","Financing risks already discussed","The brief raised funding, electricity and interest-rate constraints.","Archive only","Original source URL not recovered; no claim about actual funding volumes.","",""],
@@ -101,61 +95,6 @@ Object.assign(narrativeResearch, {
         "price",
         "Price effects remain uncertain"
       ]
-    ],
-    "stages": [
-      {
-        "id": "n02-stage-1",
-        "period": "JAN – FEB",
-        "title": "Surplus versus risk premium",
-        "summary": "Early briefs weighed excess supply against geopolitical uncertainty.",
-        "ids": [
-          "n02-1",
-          "n02-2"
-        ]
-      },
-      {
-        "id": "n02-stage-2",
-        "period": "02–13 MAR",
-        "title": "Physical disruption and emergency stocks",
-        "summary": "Supply security and inflation concerns appeared together; the IEA agreed on emergency stock availability.",
-        "ids": [
-          "n02-4",
-          "n02-7"
-        ],
-        "limit": "Archive turning-point candidate; policy action is corroborated, but the relative timing of competing narratives is not established."
-      },
-      {
-        "id": "n02-stage-3",
-        "period": "MAY – JUN",
-        "title": "Resilience and hopes of normalisation",
-        "summary": "Briefs discussed resilience and expectations of reopening, not a completed recovery.",
-        "ids": [
-          "n02-12",
-          "n02-15"
-        ]
-      },
-      {
-        "id": "n02-stage-4",
-        "period": "AUG – SEP",
-        "title": "Refining and transport risks",
-        "summary": "Attention widened to corporate fuel costs and alternative routes.",
-        "ids": [
-          "n02-25",
-          "n02-39"
-        ]
-      },
-      {
-        "id": "n02-stage-5",
-        "period": "30 SEP – 15 OCT",
-        "title": "Crude recovery versus diesel tightness",
-        "summary": "Later evidence distinguished crude exports from persistent refined-fuel constraints.",
-        "ids": [
-          "n02-39",
-          "n02-42",
-          "n02-48"
-        ],
-        "limit": "Candidate shift in the archive; crude and diesel are different markets and the IEA assessment is a forecast."
-      }
     ],
     "observations": [
       {
@@ -311,64 +250,6 @@ Object.assign(narrativeResearch, {
         "Policy paths diverge"
       ]
     ],
-    "stages": [
-      {
-        "id": "n03-stage-1",
-        "period": "JAN – FEB",
-        "title": "Cuts and policy independence",
-        "summary": "The briefs weighed prospective easing against institutional risk.",
-        "ids": [
-          "n03-1",
-          "n03-4"
-        ]
-      },
-      {
-        "id": "n03-stage-2",
-        "period": "MAR – MAY",
-        "title": "Inflation changes expectations",
-        "summary": "March reporting described a repricing of expected rate cuts.",
-        "ids": [
-          "n03-8"
-        ]
-      },
-      {
-        "id": "n03-stage-3",
-        "period": "JUN – AUG",
-        "title": "Hike debate and conflicting data",
-        "summary": "The possibility of another Fed hike entered discussion; softer inflation challenged it.",
-        "ids": [
-          "n03-15",
-          "n03-24"
-        ]
-      },
-      {
-        "id": "n03-stage-4",
-        "period": "11–19 SEP",
-        "title": "Hikes become observable decisions",
-        "summary": "The Fed and BOJ decisions corroborate tightening, not its first appearance worldwide.",
-        "ids": [
-          "n03-31",
-          "n03-33"
-        ],
-        "limit": "Candidate broadening of tightening. The ECB had already raised its rates in June; this is not a worldwide start date.",
-        "contextSources": [
-          {
-            "title": "ECB June 11 decision — retrospective context, not a recovered brief",
-            "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html"
-          }
-        ]
-      },
-      {
-        "id": "n03-stage-5",
-        "period": "OCT – DEC",
-        "title": "Different speeds of tightening",
-        "summary": "Holding and hiking remained distinct choices.",
-        "ids": [
-          "n03-38",
-          "n03-45"
-        ]
-      }
-    ],
     "observations": [
       {
         "id": "n03-1",
@@ -510,54 +391,6 @@ Object.assign(narrativeResearch, {
         "Chinese chip capability is uniformly constrained"
       ]
     ],
-    "stages": [
-      {
-        "id": "n04-stage-1",
-        "period": "JAN – APR",
-        "title": "Critical inputs under scrutiny",
-        "summary": "The archive reported critical mineral and industrial input risks. Uncited tightening claims are excluded.",
-        "ids": [
-          "n04-1",
-          "n04-5"
-        ],
-        "contextSources": [
-          {
-            "title": "January 14 US semiconductor tariff proclamation — retrospective context",
-            "url": "https://www.whitehouse.gov/presidential-actions/2026/01/adjusting-imports-of-semiconductors-semiconductor-manufacturing-equipment-and-their-derivative-products-into-the-united-states/"
-          }
-        ]
-      },
-      {
-        "id": "n04-stage-2",
-        "period": "MAY – JUN",
-        "title": "Asian production and investment oversight",
-        "summary": "Selected briefs raised concentration in Korea and Taiwan and Chinese oversight of capital.",
-        "ids": [
-          "n04-12",
-          "n04-17"
-        ]
-      },
-      {
-        "id": "n04-stage-3",
-        "period": "JUL – AUG",
-        "title": "Ownership and domestic capability",
-        "summary": "Ownership-based access questions and Chinese memory capability appeared together.",
-        "ids": [
-          "n04-20",
-          "n04-26"
-        ]
-      },
-      {
-        "id": "n04-stage-4",
-        "period": "SEP – DEC",
-        "title": "Negotiation alongside restrictions",
-        "summary": "Selected reports linked trade bargaining and technology access; corporate commentary identifies demand risks.",
-        "ids": [
-          "n04-28",
-          "n04-38"
-        ]
-      }
-    ],
     "observations": [
       {
         "id": "n04-1",
@@ -681,50 +514,6 @@ Object.assign(narrativeResearch, {
         "trade",
         "Trade volume declines under fragmentation"
       ]
-    ],
-    "stages": [
-      {
-        "id": "n05-stage-1",
-        "period": "JAN – FEB",
-        "title": "Tariffs meet legal limits",
-        "summary": "The tariff debate included alternative views of globalisation and a court ruling on legal authority.",
-        "ids": [
-          "n05-2",
-          "n05-7"
-        ]
-      },
-      {
-        "id": "n05-stage-2",
-        "period": "MAY – JUN",
-        "title": "Refunds and diversification",
-        "summary": "The briefs discussed refunds and alternative suppliers; the weakly sourced March–April interval is omitted.",
-        "ids": [
-          "n05-13",
-          "n05-15"
-        ]
-      },
-      {
-        "id": "n05-stage-3",
-        "period": "21–25 JUL",
-        "title": "Rebuilding tariff authority",
-        "summary": "Section 301 action was confirmed while the briefs also reported trade resilience.",
-        "ids": [
-          "n05-20",
-          "n05-21"
-        ],
-        "limit": "Candidate legal-instrument shift; the effect on realised trade volumes cannot be inferred from the announcement."
-      },
-      {
-        "id": "n05-stage-4",
-        "period": "AUG – NOV",
-        "title": "Trade resilience and bilateral uncertainty",
-        "summary": "The archive continued to report trade growth and changing tariff arrangements.",
-        "ids": [
-          "n05-29",
-          "n05-33",
-          "n05-35"
-        ]
-      }
     ],
     "observations": [
       {
@@ -867,49 +656,6 @@ Object.assign(narrativeResearch, {
         "Sovereign market stress is uniform"
       ]
     ],
-    "stages": [
-      {
-        "id": "n06-stage-1",
-        "period": "MAR – APR",
-        "title": "Inflation as an alternative explanation",
-        "summary": "The March brief attributed selling to energy inflation; no reliable January–February observation is selected.",
-        "ids": [
-          "n06-3"
-        ]
-      },
-      {
-        "id": "n06-stage-2",
-        "period": "MAY – JUL",
-        "title": "Fiscal and growth interpretations compete",
-        "summary": "Debt concerns and growth-based interpretations of yields appeared together.",
-        "ids": [
-          "n06-8",
-          "n06-12"
-        ]
-      },
-      {
-        "id": "n06-stage-3",
-        "period": "14–21 AUG",
-        "title": "Long-end cost and absorption",
-        "summary": "A long-dated borrowing-cost discussion coincided with a confirmed increase in planned buybacks.",
-        "ids": [
-          "n06-18",
-          "n06-20",
-          "n06-22"
-        ],
-        "limit": "Candidate shift in archive emphasis; liquidity support buybacks do not establish yield control or market impact."
-      },
-      {
-        "id": "n06-stage-4",
-        "period": "OCT – DEC",
-        "title": "Market functioning and country divergence",
-        "summary": "The briefs distinguished orderly market functioning and diverging national yields.",
-        "ids": [
-          "n06-33",
-          "n06-43"
-        ]
-      }
-    ],
     "observations": [
       {
         "id": "n06-3",
@@ -1034,47 +780,6 @@ Object.assign(narrativeResearch, {
         "Policy or allocation proposals establish realised flows"
       ]
     ],
-    "stages": [
-      {
-        "id": "n07-stage-1",
-        "period": "JAN – FEB",
-        "title": "Currency ambitions",
-        "summary": "Reserve-currency ambitions were discussed, not a realised cross-border allocation.",
-        "ids": [
-          "n07-5"
-        ]
-      },
-      {
-        "id": "n07-stage-2",
-        "period": "MAY – JUL",
-        "title": "Different asset classes, different flows",
-        "summary": "Selected fund-flow reporting distinguished equities and debt. Weakly sourced spring claims are omitted.",
-        "ids": [
-          "n07-17",
-          "n07-19"
-        ]
-      },
-      {
-        "id": "n07-stage-3",
-        "period": "AUG – SEP",
-        "title": "Intervention and allocation proposals",
-        "summary": "Official records confirm Japanese intervention and a Norwegian allocation recommendation, not sustained private flows.",
-        "ids": [
-          "n07-29",
-          "n07-32"
-        ]
-      },
-      {
-        "id": "n07-stage-4",
-        "period": "OCT – DEC",
-        "title": "Two-way regional and currency signals",
-        "summary": "The briefs described European equity-fund inflows and Korean currency/equity divergence.",
-        "ids": [
-          "n07-42",
-          "n07-47"
-        ]
-      }
-    ],
     "observations": [
       {
         "id": "n07-5",
@@ -1189,50 +894,6 @@ Object.assign(narrativeResearch, {
         "demand",
         "Private-market demand has collapsed"
       ]
-    ],
-    "stages": [
-      {
-        "id": "n08-stage-1",
-        "period": "JAN – FEB",
-        "title": "Early credit and liquidity questions",
-        "summary": "Briefs raised technology-company borrowing and non-bank withdrawal concerns.",
-        "ids": [
-          "n08-2",
-          "n08-3"
-        ]
-      },
-      {
-        "id": "n08-stage-2",
-        "period": "MAR – JUL",
-        "title": "Stress and resilience coexist",
-        "summary": "Rate volatility and credit resilience were both discussed; no broad crisis is established.",
-        "ids": [
-          "n08-5",
-          "n08-14"
-        ]
-      },
-      {
-        "id": "n08-stage-3",
-        "period": "16 AUG – 15 SEP",
-        "title": "Leverage and systemic-risk scrutiny",
-        "summary": "The FSB warning addressed prospective vulnerabilities while the archive retained counterpoints.",
-        "ids": [
-          "n08-24",
-          "n08-29"
-        ],
-        "limit": "Candidate change in the type of risk discussed; official warnings are not evidence of realised contagion."
-      },
-      {
-        "id": "n08-stage-4",
-        "period": "OCT – DEC",
-        "title": "Redemption pressure, demand and regulation",
-        "summary": "The archive discussed fund-specific redemption limits, investor intentions and capital rules.",
-        "ids": [
-          "n08-30",
-          "n08-39",
-          "n08-47"
-        ]
-      }
     ],
     "observations": [
       {
@@ -1355,3 +1016,1238 @@ Object.assign(narrativeResearch, {
     ]
   }
 });
+
+// Year narrative, January to December 2026. ids and counter refer to publicBriefs. Reporting themes in the archive, not market-wide consensus.
+const yearNarrative2026={
+ "N01": {
+  "brief": [
+   "The year opened with huge sums going into AI. Spending on chips and data centres lifted share prices through the spring.",
+   "From June the question changed: much of this was being built with borrowed money. In late July investors asked whether it was earning enough. In August they asked who would take the loss if it failed.",
+   "The risk then moved towards lenders and bondholders. In autumn, power and permits held projects back, AI debt lost value and technology shares fell in November. By December weaker builders were cutting back while the biggest firms carried on."
+  ],
+  "stages": [
+   {
+    "id": "n01-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "AI is booming, with early questions about the bill",
+    "summary": "AI spending led markets. Briefs already asked whether it would pay off and how it was being funded.",
+    "ids": [
+     "p58",
+     "p79",
+     "p247",
+     "p248"
+    ]
+   },
+   {
+    "id": "n01-02",
+    "period": "MAR – APR",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Investment keeps flowing to AI",
+    "summary": "AI stayed among the top priorities for company spending, next to energy and security.",
+    "ids": [
+     "p497",
+     "p509"
+    ],
+    "limit": "Early-spring briefs were short and often repeated."
+   },
+   {
+    "id": "n01-03",
+    "period": "MAY",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "AI leads the rally, and limits come into view",
+    "summary": "Chip and AI spending drove shares up. Power supply and rising bond yields began to look like limits.",
+    "ids": [
+     "p668",
+     "p697",
+     "p864",
+     "p879"
+    ]
+   },
+   {
+    "id": "n01-04",
+    "period": "EARLY JUN",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Building on borrowed money",
+    "summary": "Briefs turned from the size of the AI boom to the debt that pays for it.",
+    "ids": [
+     "p697",
+     "p720",
+     "p990",
+     "p1037"
+    ],
+    "counter": [
+     "p79",
+     "p247"
+    ],
+    "limit": "Borrowing was already mentioned in January and February.",
+    "from": "AI as a growth story"
+   },
+   {
+    "id": "n01-05",
+    "period": "LATE JUN – MID JUL",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Borrowing spreads to more kinds of debt",
+    "summary": "AI companies turned to convertible bonds and other new ways to raise money.",
+    "ids": [
+     "p1138",
+     "p1154",
+     "p1204"
+    ]
+   },
+   {
+    "id": "n01-06",
+    "period": "LATE JUL",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Is it earning money?",
+    "summary": "Attention moved from spending plans to earnings and returns.",
+    "ids": [
+     "p1239",
+     "p1322",
+     "p1443",
+     "p1490"
+    ],
+    "counter": [
+     "p1359"
+    ],
+    "from": "How much is being spent?"
+   },
+   {
+    "id": "n01-07",
+    "period": "MID AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Who bears the loss?",
+    "summary": "Guarantees and loss-sharing became the question as Nvidia cut back its guarantee for an OpenAI data centre.",
+    "ids": [
+     "p1534",
+     "p1572",
+     "p1579"
+    ],
+    "counter": [
+     "p1550"
+    ],
+    "links": [
+     [
+      "Network World",
+      "https://www.networkworld.com/article/4212543/nvidia-scales-back-financing-guarantee-for-openai-data-center.html"
+     ]
+    ],
+    "limit": "The two AI reviews split here. GPT read the same weeks as a question of whether projects could be built.",
+    "from": "How much can be borrowed?"
+   },
+   {
+    "id": "n01-08",
+    "period": "MID SEP",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Blocked by power and permits",
+    "summary": "Grid connections and local permits became the limit.",
+    "ids": [
+     "p1579",
+     "p1823",
+     "p1864"
+    ],
+    "counter": [
+     "p864"
+    ],
+    "links": [
+     [
+      "Reuters via BNN Bloomberg",
+      "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/08/10/lenders-scrutinize-us-data-centre-financing-as-community-opposition-builds/"
+     ]
+    ],
+    "limit": "Power constraints were already raised in May.",
+    "from": "A money problem"
+   },
+   {
+    "id": "n01-09",
+    "period": "MID OCT",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Can it be repaid?",
+    "summary": "Prices of AI-linked debt fell and central banks began to watch it.",
+    "ids": [
+     "p1833",
+     "p1864",
+     "p1943",
+     "p2038"
+    ],
+    "counter": [
+     "p2159",
+     "p2184"
+    ],
+    "limit": "Banks were still increasing lending.",
+    "from": "Debt is growing"
+   },
+   {
+    "id": "n01-10",
+    "period": "NOV",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The repayment worry spreads",
+    "summary": "Technology shares fell, US voters backed limits on data centres and banks tried to cut their exposure.",
+    "ids": [
+     "p2189",
+     "p2200",
+     "p2243"
+    ]
+   },
+   {
+    "id": "n01-11",
+    "period": "DEC",
+    "kind": "context",
+    "label": "A small change",
+    "title": "Weaker builders pause while big firms carry on",
+    "summary": "Some data-centre companies cut back, but the largest technology firms kept their plans.",
+    "ids": [
+     "p2327",
+     "p2402"
+    ],
+    "limit": "Covers news to 27 December 2026. Provisional."
+   }
+  ]
+ },
+ "N02": {
+  "brief": [
+   "The year began with plenty of oil. Then war involving Iran disrupted tankers in the Strait of Hormuz in March, and the average price went from about $71 in February to $117 in April.",
+   "A US–Iran framework calmed things in June, but not for long. By August the worry was whether oil could be secured at all, and in autumn diesel ran short too.",
+   "In November Gulf exports recovered and a surplus was expected. In December attacks on tankers brought the worry back."
+  ],
+  "stages": [
+   {
+    "id": "n02-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "Plenty of oil, with some political risk",
+    "summary": "Surplus supply held prices back despite tension in the Middle East.",
+    "ids": [
+     "p44",
+     "p165"
+    ],
+    "counter": [
+     "p129"
+    ]
+   },
+   {
+    "id": "n02-02",
+    "period": "EARLY MAR",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Supply is actually cut",
+    "summary": "War disrupted tanker routes and emergency stocks were released.",
+    "ids": [
+     "p44",
+     "p273",
+     "p299"
+    ],
+    "from": "Plenty of oil"
+   },
+   {
+    "id": "n02-03",
+    "period": "APR – EARLY JUN",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The supply crisis drags on",
+    "summary": "Trouble in the Strait of Hormuz kept oil expensive. Briefs reported Brent above $118 in late April.",
+    "ids": [
+     "p625",
+     "p674",
+     "p792",
+     "p1004"
+    ]
+   },
+   {
+    "id": "n02-04",
+    "period": "MID JUN",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "A temporary easing",
+    "summary": "A US–Iran framework brought prices down for about two months.",
+    "ids": [
+     "p1084",
+     "p1091",
+     "p1174"
+    ],
+    "counter": [
+     "p1114",
+     "p1132"
+    ],
+    "limit": "The relief did not last beyond July.",
+    "from": "Crisis"
+   },
+   {
+    "id": "n02-05",
+    "period": "JUL – EARLY AUG",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The calm starts to crack",
+    "summary": "Fighting resumed and oil jumped again in late July, while talks on the strait went on.",
+    "ids": [
+     "p1286",
+     "p1419",
+     "p1452"
+    ],
+    "counter": [
+     "p1446",
+     "p1517"
+    ]
+   },
+   {
+    "id": "n02-06",
+    "period": "MID AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Can oil be secured at all?",
+    "summary": "Transit nearly stopped and stock buffers were running down.",
+    "ids": [
+     "p1576",
+     "p1777",
+     "p1802",
+     "p1808"
+    ],
+    "counter": [
+     "p1666",
+     "p1857"
+    ],
+    "links": [
+     [
+      "IEA, September 2026",
+      "https://www.iea.org/reports/oil-market-report-september-2026"
+     ]
+    ],
+    "from": "Worry about price"
+   },
+   {
+    "id": "n02-07",
+    "period": "LATE SEP",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Short of diesel",
+    "summary": "The bottleneck moved from crude to refining and fuel exports.",
+    "ids": [
+     "p1868",
+     "p1901",
+     "p1948",
+     "p1956"
+    ],
+    "counter": [
+     "p2104"
+    ],
+    "from": "Short of crude"
+   },
+   {
+    "id": "n02-08",
+    "period": "OCT",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Fuel stays short and oil climbs",
+    "summary": "OPEC+ kept its output targets unchanged and Brent ended the month near $118.",
+    "ids": [
+     "p1969",
+     "p2094",
+     "p2166"
+    ]
+   },
+   {
+    "id": "n02-09",
+    "period": "EARLY NOV",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "A surplus is expected",
+    "summary": "Gulf exports recovered and forecasters expected oversupply.",
+    "ids": [
+     "p2187",
+     "p2198",
+     "p2240"
+    ],
+    "counter": [
+     "p2177",
+     "p2259"
+    ],
+    "links": [
+     [
+      "Oil & Gas Journal",
+      "https://www.ogj.com/general-interest/economics-markets/news/55418773/iea-sees-oil-market-surplus-returning-as-gulf-exports-recover"
+     ]
+    ],
+    "limit": "This is a forecast. Diesel was still tight.",
+    "from": "Shortage"
+   },
+   {
+    "id": "n02-10",
+    "period": "DEC",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Shipping turns dangerous and supply falls again",
+    "summary": "Tankers were attacked, and the IEA reported that world supply had fallen in November.",
+    "ids": [
+     "p2351"
+    ],
+    "counter": [
+     "p2371"
+    ],
+    "links": [
+     [
+      "IEA Oil Market Report, December 2026",
+      "https://www.iea.org/reports/oil-market-report-december-2026"
+     ]
+    ],
+    "limit": "Covers news to 27 December 2026. Provisional.",
+    "from": "A surplus is expected"
+   }
+  ]
+ },
+ "N03": {
+  "brief": [
+   "At the start of the year the question was when rates would be cut. In March the war pushed up oil and inflation, and that hope faded.",
+   "From June central banks began to raise rates instead: the ECB and Japan first, Korea in July and the Fed in September. Long-term market rates climbed as well.",
+   "The Fed, the ECB and Japan paused in October, then raised again in December."
+  ],
+  "stages": [
+   {
+    "id": "n03-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "When will rates be cut?",
+    "summary": "Some Fed officials backed several cuts, while inflation risks remained.",
+    "ids": [
+     "p182",
+     "p242"
+    ]
+   },
+   {
+    "id": "n03-02",
+    "period": "EARLY MAR",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Cuts are off the table",
+    "summary": "Oil-driven inflation ended hopes of early cuts.",
+    "ids": [
+     "p182",
+     "p284",
+     "p289",
+     "p302"
+    ],
+    "counter": [
+     "p242"
+    ],
+    "from": "Cuts are coming"
+   },
+   {
+    "id": "n03-03",
+    "period": "APR – MAY",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Rates stay high for longer",
+    "summary": "Inflation stayed stubborn. The Fed held rates in April with its most divided vote since 1992.",
+    "ids": [
+     "p459",
+     "p541",
+     "p624",
+     "p815"
+    ]
+   },
+   {
+    "id": "n03-04",
+    "period": "JUN – SEP",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Central banks actually raise rates",
+    "summary": "The ECB and Bank of Japan moved in June. The Fed followed in September.",
+    "ids": [
+     "p1002",
+     "p1796",
+     "p1845"
+    ],
+    "counter": [
+     "p1238",
+     "p1546",
+     "p1726"
+    ],
+    "limit": "The briefs missed the June decisions.",
+    "from": "No cuts"
+   },
+   {
+    "id": "n03-05",
+    "period": "LATE JUL – AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Long-term market rates matter more",
+    "summary": "Long-term yields rose even while policy rates stood still.",
+    "ids": [
+     "p1070",
+     "p1106",
+     "p1450",
+     "p1472"
+    ],
+    "counter": [
+     "p1442",
+     "p1511"
+    ],
+    "from": "Central bank rates"
+   },
+   {
+    "id": "n03-06",
+    "period": "OCT – NOV",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "A pause, with more rises expected",
+    "summary": "The Fed held in October but kept a further rise open. Korea raised its rate in November.",
+    "ids": [
+     "p2148",
+     "p2250",
+     "p2289"
+    ],
+    "counter": [
+     "p2222"
+    ]
+   },
+   {
+    "id": "n03-07",
+    "period": "DEC",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The rises go on",
+    "summary": "The Fed, the ECB and the Bank of Japan all raised rates. The Bank of England held.",
+    "ids": [
+     "p2377",
+     "p2414",
+     "p2417"
+    ],
+    "limit": "Covers news to 27 December 2026. Provisional."
+   }
+  ]
+ },
+ "N04": {
+  "brief": [
+   "Early in the year governments focused on securing minerals. By May the worry was that AI depends on chips from a few places, above all Korea and Taiwan.",
+   "In July China was reported to be planning controls of its own. From late September Washington and Beijing bargained over AI, tariffs and minerals together, and the dispute eased.",
+   "In December the US Congress passed a bill to restrict AI chip exports to China, and tension returned."
+  ],
+  "stages": [
+   {
+    "id": "n04-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "Securing critical minerals",
+    "summary": "G7 ministers met on rare earths, and Japan and Britain agreed to work together on supply.",
+    "ids": [
+     "p6",
+     "p133",
+     "p134"
+    ]
+   },
+   {
+    "id": "n04-02",
+    "period": "MAR – APR",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Governments step further into chips",
+    "summary": "Briefs described wider controls and subsidies for chips, AI and minerals.",
+    "ids": [
+     "p385",
+     "p466",
+     "p610"
+    ],
+    "limit": "These briefs name few countries or measures, so this is weak evidence."
+   },
+   {
+    "id": "n04-03",
+    "period": "MAY – JUN",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Chip supply depends on a few places",
+    "summary": "Briefs stressed how much AI relies on Korea and Taiwan as US–China rivalry moved into chips.",
+    "ids": [
+     "p786",
+     "p883",
+     "p907",
+     "p931"
+    ]
+   },
+   {
+    "id": "n04-04",
+    "period": "JUL",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "China prepares controls too",
+    "summary": "China was reported to be considering controls on AI models and chip technology. Rules followed on 16 October.",
+    "ids": [
+     "p1385"
+    ],
+    "links": [
+     [
+      "ChinaTalk",
+      "https://chinatalk.media/p/mofcoms-new-ai-rules"
+     ]
+    ],
+    "limit": "The two AI reviews split here. The October step is missing from the briefs.",
+    "from": "Only the US restricts"
+   },
+   {
+    "id": "n04-05",
+    "period": "AUG – MID SEP",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The search for safer supply",
+    "summary": "The US still relied on Chinese rare earths and watched Malaysia as a route for restricted chips.",
+    "ids": [
+     "p1536",
+     "p1616",
+     "p1630"
+    ]
+   },
+   {
+    "id": "n04-06",
+    "period": "LATE SEP – NOV",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "AI, tariffs and minerals in one negotiation",
+    "summary": "Washington and Beijing began to bargain over these issues together.",
+    "ids": [
+     "p1880",
+     "p2280"
+    ],
+    "counter": [
+     "p786",
+     "p2080"
+    ],
+    "links": [
+     [
+      "China Briefing",
+      "https://www.china-briefing.com/news/xi-trump-meeting-washington-takeaways/"
+     ]
+    ],
+    "limit": "Some controls eased while others were added.",
+    "from": "Separate restrictions"
+   },
+   {
+    "id": "n04-07",
+    "period": "DEC",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Congress votes to restrict AI chip exports to China",
+    "summary": "The president said he would let the bill become law without signing it. China warned of a response.",
+    "links": [
+     [
+      "ABC News on the chip export bill",
+      "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+     ],
+     [
+      "Yonhap on China’s warning (Korean)",
+      "https://www.yna.co.kr/view/AKR20261225049352089"
+     ]
+    ],
+    "limit": "Covers news to 27 December 2026. The bill was not yet confirmed as law. Provisional.",
+    "from": "The two sides bargain"
+   }
+  ]
+ },
+ "N05": {
+  "brief": [
+   "The year began with US tariff threats. In February the Supreme Court struck many of the tariffs down, and a temporary 10% tariff took their place.",
+   "In July new tariffs on 60 trading partners began under a different law. In August and September the US and Canada put tariffs on each other.",
+   "The US and China went the other way. They extended their truce in autumn and again in December, to July 2027."
+  ],
+  "stages": [
+   {
+    "id": "n05-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "Tariffs as pressure on each country",
+    "summary": "Washington announced tariffs on several European countries over Greenland.",
+    "ids": [
+     "p38"
+    ]
+   },
+   {
+    "id": "n05-02",
+    "period": "LATE FEB",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "The Supreme Court strikes the tariffs down",
+    "summary": "A temporary 10% tariff replaced them within days.",
+    "ids": [
+     "p38",
+     "p220",
+     "p229"
+    ],
+    "counter": [
+     "p251"
+    ],
+    "from": "Tariff pressure on each country"
+   },
+   {
+    "id": "n05-03",
+    "period": "MAR – MID JUL",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Trade slowly splits into blocs",
+    "summary": "Companies moved supply chains. A US–China summit in May eased the tension for a while.",
+    "ids": [
+     "p448",
+     "p461",
+     "p791",
+     "p1173"
+    ],
+    "limit": "Early-spring briefs were short and often repeated."
+   },
+   {
+    "id": "n05-04",
+    "period": "LATE JUL",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "New tariffs on a new legal basis",
+    "summary": "Section 301 duties on 60 trading partners began on 24 July.",
+    "ids": [
+     "p1374",
+     "p1409"
+    ],
+    "counter": [
+     "p1388"
+    ],
+    "links": [
+     [
+      "EY Tax News",
+      "https://taxnews.ey.com/news/2026-1603-ustr-takes-final-action-imposing-tariffs-on-60-trading-partners-as-section-122-tariffs-expire"
+     ]
+    ],
+    "from": "Temporary tariffs"
+   },
+   {
+    "id": "n05-05",
+    "period": "MID AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Tracing goods sent through third countries",
+    "summary": "The White House focused on goods rerouted to avoid tariffs.",
+    "ids": [
+     "p1556",
+     "p1575"
+    ],
+    "counter": [
+     "p1557",
+     "p1597"
+    ],
+    "limit": "Thin evidence: a few reports within days.",
+    "from": "Tariffs by country"
+   },
+   {
+    "id": "n05-06",
+    "period": "LATE AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Tariffs on both sides",
+    "summary": "US duties of 50% began on 22 August. Canada answered on 8 September.",
+    "ids": [
+     "p1589",
+     "p1634",
+     "p1772"
+    ],
+    "counter": [
+     "p1608"
+    ],
+    "links": [
+     [
+      "Al Jazeera",
+      "https://aljazeera.com/news/2026/8/22/us-imposes-50-tariffs-on-20bn-worth-of-canadian-goods-after-talks-fail"
+     ]
+    ],
+    "limit": "The 21 August brief said the tariff had been avoided. It took effect the next day.",
+    "from": "US–Canada talks"
+   },
+   {
+    "id": "n05-07",
+    "period": "LATE SEP",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Bundled talks and a longer truce",
+    "summary": "The truce was extended by two months, to 10 January 2027.",
+    "ids": [
+     "p1880",
+     "p2209",
+     "p2280"
+    ],
+    "counter": [
+     "p2080",
+     "p2288"
+    ],
+    "links": [
+     [
+      "China Briefing",
+      "https://www.china-briefing.com/news/xi-trump-meeting-washington-takeaways/"
+     ]
+    ],
+    "limit": "No final deal was reached.",
+    "from": "US–China confrontation"
+   },
+   {
+    "id": "n05-08",
+    "period": "OCT – NOV",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The truce holds, but tariffs do not go away",
+    "summary": "China extended its tariff pause and a new US–China trade council met. New US tariffs were also reported.",
+    "ids": [
+     "p2209",
+     "p2233",
+     "p2245"
+    ],
+    "counter": [
+     "p2288"
+    ]
+   },
+   {
+    "id": "n05-09",
+    "period": "DEC",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The truce is extended again",
+    "summary": "The US–China truce now runs to 10 July 2027. Canada and India concluded a deal, while Mexico and the US did not.",
+    "ids": [
+     "p2405"
+    ],
+    "counter": [
+     "p2410"
+    ],
+    "links": [
+     [
+      "FT on the truce extension",
+      "https://www.ft.com/content/07d20f82-4e8e-45da-98a8-cd3a722f23c5"
+     ]
+    ],
+    "limit": "Covers news to 27 December 2026. Provisional."
+   }
+  ]
+ },
+ "N06": {
+  "brief": [
+   "Government debt was a background worry early on. When yields rose in March, the main reason was oil and inflation.",
+   "From May, US debt came up more often. In August the US paid its highest 30-year borrowing cost since 2001, and yields kept rising through September.",
+   "In October France stood out as a separate worry. It passed a budget in December, but the wider debt problem remains."
+  ],
+  "stages": [
+   {
+    "id": "n06-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "Debt is a worry in the background",
+    "summary": "Briefs noted tight budgets in Europe and Asia, and the IMF urged South Africa to set a debt rule.",
+    "ids": [
+     "p57",
+     "p194"
+    ]
+   },
+   {
+    "id": "n06-02",
+    "period": "MAR – APR",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Yields rise, mainly because of energy prices",
+    "summary": "Government bonds sold off as oil lifted inflation fears. Some briefs already pointed to US deficits.",
+    "ids": [
+     "p274",
+     "p333"
+    ],
+    "counter": [
+     "p408"
+    ]
+   },
+   {
+    "id": "n06-03",
+    "period": "MAY – EARLY AUG",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Worry about US debt grows",
+    "summary": "Debt and bond supply came up more often, though inflation was still a main reason for higher yields.",
+    "ids": [
+     "p651",
+     "p839",
+     "p869",
+     "p1145"
+    ],
+    "counter": [
+     "p797"
+    ]
+   },
+   {
+    "id": "n06-04",
+    "period": "MID AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Borrowing becomes expensive",
+    "summary": "US 30-year borrowing cost reached its highest since 2001 and buybacks gave little relief.",
+    "ids": [
+     "p1554",
+     "p1601",
+     "p1611",
+     "p1619"
+    ],
+    "counter": [
+     "p1511"
+    ],
+    "limit": "Official purpose of the buybacks is market liquidity.",
+    "from": "The debt is large"
+   },
+   {
+    "id": "n06-05",
+    "period": "SEP",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Yields keep climbing",
+    "summary": "The US 10-year yield reached 5.27%, and briefs described pressure on households and weaker companies.",
+    "ids": [
+     "p1725",
+     "p1838",
+     "p1927"
+    ]
+   },
+   {
+    "id": "n06-06",
+    "period": "OCT",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "France stands apart",
+    "summary": "French yields rose above 5% while US yields fell.",
+    "ids": [
+     "p1954",
+     "p2087",
+     "p2099",
+     "p2113"
+    ],
+    "counter": [
+     "p2020"
+    ],
+    "links": [
+     [
+      "The Irish Times",
+      "https://www.irishtimes.com/business/2026/10/01/global-bond-sell-off-pushes-10-year-treasury-yield-to-highest-since-2002/"
+     ]
+    ],
+    "from": "Many countries move together"
+   },
+   {
+    "id": "n06-07",
+    "period": "NOV",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Yields stay near 5%",
+    "summary": "US yields stayed high, with short spells of buying when shares fell.",
+    "ids": [
+     "p2210",
+     "p2239",
+     "p2285"
+    ],
+    "counter": [
+     "p2262"
+    ]
+   },
+   {
+    "id": "n06-08",
+    "period": "DEC",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The debt worry stays, and France calms a little",
+    "summary": "US buybacks again gave little relief. France passed its 2027 budget.",
+    "ids": [
+     "p2353",
+     "p2386"
+    ],
+    "links": [
+     [
+      "EU Insider on the French budget",
+      "https://euinsider.eu/news/france-adopts-2027-budget-lecornu-deficit-2026"
+     ]
+    ],
+    "limit": "Covers news to 27 December 2026. Provisional."
+   }
+  ]
+ },
+ "N07": {
+  "brief": [
+   "The dollar was weak at first and money flowed to emerging markets. The March war reversed that: investors pulled about $70bn out in a month.",
+   "The dollar stayed strong into summer and the yen hit a 40-year low. In August weak US data brought the dollar down for a while.",
+   "After the Fed raised rates in September the dollar rebounded, and foreign investors sold Asian shares, Korea’s among them, into December. India was an exception in November."
+  ],
+  "stages": [
+   {
+    "id": "n07-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "A falling dollar and money for emerging markets",
+    "summary": "Emerging markets started the year strongly, though some reports pointed to pressure.",
+    "ids": [
+     "p101",
+     "p181"
+    ],
+    "counter": [
+     "p161"
+    ]
+   },
+   {
+    "id": "n07-02",
+    "period": "MAR",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Money leaves and the dollar strengthens",
+    "summary": "Investors pulled about $70bn in March, the most since March 2020.",
+    "ids": [
+     "p101",
+     "p261",
+     "p359"
+    ],
+    "counter": [
+     "p161",
+     "p193"
+    ],
+    "links": [
+     [
+      "IIF data via Profit",
+      "https://profit.pakistantoday.com.pk/2026/04/09/foreign-investors-pull-over-70-billion-from-emerging-markets-in-march-highest-since-pandemic"
+     ]
+    ],
+    "limit": "Much of the money returned in April.",
+    "from": "Money flows to emerging markets"
+   },
+   {
+    "id": "n07-03",
+    "period": "APR – JUL",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The dollar stays strong and others feel the strain",
+    "summary": "Emerging markets lost money in May, and the yen hit a 40-year low in July.",
+    "ids": [
+     "p435",
+     "p867",
+     "p1087",
+     "p1402"
+    ],
+    "counter": [
+     "p1400"
+    ]
+   },
+   {
+    "id": "n07-04",
+    "period": "AUG",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "A weaker dollar and wider diversification",
+    "summary": "Weak US data brought the dollar down as investors spread their money.",
+    "ids": [
+     "p1570",
+     "p1590"
+    ],
+    "counter": [
+     "p1533",
+     "p1682"
+    ],
+    "limit": "Sources disagree on whether emerging markets gained money in August.",
+    "from": "A strong dollar"
+   },
+   {
+    "id": "n07-05",
+    "period": "LATE SEP – OCT",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "The dollar rebounds and money leaves Asian stocks",
+    "summary": "A US rate rise lifted the dollar, and foreigners sold Korean shares.",
+    "ids": [
+     "p1898",
+     "p1996",
+     "p2056",
+     "p2100"
+    ],
+    "counter": [
+     "p1940",
+     "p2115"
+    ],
+    "links": [
+     [
+      "IIF data via Kitco",
+      "https://www.kitco.com/news/off-the-wire/2026-10-07/hawkish-fed-triggers-emerging-market-outflows-september"
+     ]
+    ],
+    "from": "Diversification"
+   },
+   {
+    "id": "n07-06",
+    "period": "NOV",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Money keeps leaving, with India an exception",
+    "summary": "Emerging markets as a whole lost money for a fourth month, while India drew large inflows.",
+    "counter": [
+     "p2221",
+     "p2294"
+    ],
+    "links": [
+     [
+      "ROIC on emerging-market outflows in November",
+      "https://www.roic.ai/news/emerging-markets-face-228-billion-outflow-in-november-marking-fourth-straight-monthly-decline-12-07-2026"
+     ]
+    ]
+   },
+   {
+    "id": "n07-07",
+    "period": "DEC",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Foreign investors keep selling Korean shares",
+    "summary": "Foreign investors sold for at least 11 sessions in a row to 18 December.",
+    "ids": [
+     "p2412",
+     "p2415",
+     "p2418"
+    ],
+    "limit": "Covers news to 27 December and mostly Korea. Provisional."
+   }
+  ]
+ },
+ "N08": {
+  "brief": [
+   "Early warnings were about technology firms’ debt and private loan funds. In March several large funds limited withdrawals.",
+   "Even so, the wider market stayed calm until August. Then the weakest companies came under strain, and AI-related debt began to lose value.",
+   "By November investors were careful even with strong companies’ AI debt. Banks stayed cautious in December, but no major financial accident was found."
+  ],
+  "stages": [
+   {
+    "id": "n08-01",
+    "period": "JAN – FEB",
+    "kind": "context",
+    "label": "How the year began",
+    "title": "Early warnings about company debt",
+    "summary": "Briefs flagged borrowing by big technology firms and withdrawals from loan funds.",
+    "ids": [
+     "p131",
+     "p246"
+    ]
+   },
+   {
+    "id": "n08-02",
+    "period": "MAR",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Investors struggle to withdraw from loan funds",
+    "summary": "Several large private-credit funds capped withdrawals between March and early April.",
+    "ids": [
+     "p246"
+    ],
+    "counter": [
+     "p460"
+    ],
+    "links": [
+     [
+      "Advisor.ca",
+      "https://www.advisor.ca/investments/products/private-credit-recap-asset-managers-respond-to-elevated-redemption-requests/"
+     ]
+    ],
+    "limit": "Not covered by the briefs. Added after the comparison.",
+    "from": "Funds are a worry"
+   },
+   {
+    "id": "n08-03",
+    "period": "APR – MID AUG",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "The wider credit market stays calm",
+    "summary": "Strong companies could still borrow cheaply despite war and inflation, though some strain was reported.",
+    "ids": [
+     "p626",
+     "p813",
+     "p992"
+    ],
+    "counter": [
+     "p434"
+    ]
+   },
+   {
+    "id": "n08-04",
+    "period": "LATE AUG – SEP",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "The weakest companies come under strain",
+    "summary": "Borrowing costs for the lowest-rated companies rose much faster than for others.",
+    "ids": [
+     "p1588",
+     "p1751"
+    ],
+    "counter": [
+     "p813"
+    ],
+    "links": [
+     [
+      "Trefis",
+      "https://www.trefis.com/stock/spx/articles/625542/junk-bonds-have-split-in-two-the-index-hides-it/2026-11-17"
+     ]
+    ],
+    "from": "The market is fine"
+   },
+   {
+    "id": "n08-05",
+    "period": "MID SEP – OCT",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "AI debt loses value",
+    "summary": "Data-centre loans and bonds traded below face value.",
+    "ids": [
+     "p1833",
+     "p1864",
+     "p2038",
+     "p2077"
+    ],
+    "counter": [
+     "p1944",
+     "p2089"
+    ],
+    "limit": "Overlaps with the October point in AI Infrastructure & Financing.",
+    "from": "AI debt is a worry"
+   },
+   {
+    "id": "n08-06",
+    "period": "NOV",
+    "kind": "turning",
+    "label": "Turning point",
+    "title": "Caution reaches strong companies too",
+    "summary": "Investor limits and banks’ caution reached high-grade AI debt.",
+    "ids": [
+     "p1966",
+     "p2190",
+     "p2219"
+    ],
+    "counter": [
+     "p2089"
+    ],
+    "limit": "Still a small move.",
+    "from": "Weak companies"
+   },
+   {
+    "id": "n08-07",
+    "period": "DEC",
+    "kind": "context",
+    "label": "Story continues",
+    "title": "Banks stay careful with AI lending",
+    "summary": "Société Générale tightened its data-centre lending. No major financial accident was found.",
+    "ids": [
+     "p2327"
+    ],
+    "counter": [
+     "p2409"
+    ],
+    "limit": "Weak evidence. Covers news to 27 December 2026. Provisional."
+   }
+  ]
+ }
+};
