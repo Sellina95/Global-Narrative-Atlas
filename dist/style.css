@@ -164,7 +164,7 @@ button,select{background:#0e131a;border-color:#2b3944;border-radius:4px}.filters
 @media(max-width:900px){.header-right .research-year-control{justify-content:flex-start;flex-wrap:wrap}}
 
 /* Continuous story across years */
-.research-year-control[hidden]{display:none}
+.research-year-control[hidden]{display:none}.research-year-control button{min-height:44px;padding:8px 16px;font-size:15px;font-weight:600;color:#c5d9e3}.research-year-control button[aria-pressed=true]{border-color:#65daca;background:#183139;color:#65daca}.research-year-control button small{margin-left:5px;font-weight:400;font-size:12px;color:#91ece5}
 .year-steps{display:flex;justify-content:space-between;gap:8px;padding:10px 10px 0}.year-steps button{min-height:40px;padding:8px 14px;color:#91ece5}
 .chapter-jumps,.river-years{display:flex;gap:7px;flex-wrap:wrap}.chapter-jumps{flex:none;flex-wrap:nowrap}.chapter-jumps button,.river-years button{min-height:40px;padding:8px 14px;font-weight:600}.river-years{padding:12px}.river-years button.active{border-color:var(--tc,#65daca);color:var(--tc,#65daca)}
 .chapter-head{display:flex;align-items:baseline;gap:10px;padding:18px 18px 10px;scroll-margin-top:12px}.chapter-head h3{margin:0;font-size:26px;color:var(--tc,#65daca)}.chapter-head span{font-size:13px;color:#a5b8c4}
