@@ -2251,3 +2251,6 @@ const yearNarrative2026={
   ]
  }
 };
+// Story by year. A new year joins the River once its first reviewed month is added here, e.g. 2027:{N01:{covers,brief,stages,note},…}.
+const storyNote2026="A retrospective reading of selected briefs, covering news to 27 December 2026. January to November turning points were chosen by comparing two AI readings of largely the same briefs, and the research lead decided the split cases. The story in between was written from the same briefs by one AI. Agreement is not proof, and this is not market-wide consensus.";
+const yearNarratives={2026:Object.fromEntries(Object.entries(yearNarrative2026).map(([id,n])=>[id,{covers:"January to December",note:storyNote2026,...n}]))};
